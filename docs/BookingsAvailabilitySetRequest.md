@@ -1,0 +1,11 @@
+# BookingsAvailabilitySetRequest
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**rules** | [**Vec<models::BookingsAvailabilitySetRequestRulesInner>**](bookings_availability_set_request_rules_inner.md) |  | 
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

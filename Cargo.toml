@@ -1,0 +1,34 @@
+[package]
+name = "linkyhub"
+version = "0.1.0"
+description = "Official Linky Hub SDK for Rust."
+license = "MIT"
+repository = "https://github.com/linky-hub/linkyhub-rust"
+homepage = "https://linkyhub.net"
+documentation = "https://docs.rs/linkyhub"
+readme = "README.md"
+keywords = ["linkyhub", "link-in-bio", "api", "sdk"]
+categories = ["api-bindings", "web-programming::http-client"]
+edition = "2021"
+rust-version = "1.80"
+exclude = ["spec/", "scripts/", "openapitools.json"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_with = { version = "3.8", default-features = false, features = ["base64", "std", "macros"] }
+serde_json = "1.0"
+serde_repr = "0.1"
+url = "2.5"
+reqwest = { version = "0.12", default-features = false, features = ["json", "multipart"] }
+reqwest-middleware = { version = "0.4", features = ["json", "multipart"] }
+async-trait = "0.1"
+http = "1"
+tokio = { version = "1", features = ["time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util"] }
+
+[features]
+default = ["native-tls"]
+native-tls = ["reqwest/native-tls"]
+rustls-tls = ["reqwest/rustls-tls"]
