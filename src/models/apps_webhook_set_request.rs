@@ -45,6 +45,8 @@ pub enum Events {
     SubscriberCreated,
     #[serde(rename = "event.registration")]
     EventRegistration,
+    #[serde(rename = "link.clicked")]
+    LinkClicked,
     #[serde(rename = "grant.revoked")]
     GrantRevoked,
     #[serde(rename = "user.updated")]

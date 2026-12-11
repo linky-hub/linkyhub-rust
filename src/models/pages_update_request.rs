@@ -17,10 +17,15 @@ pub struct PagesUpdateRequest {
     pub seo_title: Option<Option<String>>,
     #[serde(rename = "seoDescription", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub seo_description: Option<Option<String>>,
+    /// Share image (og:image), 1200×630 works best; upload with POST /media. null uses the generated card.
+    #[serde(rename = "ogImageUrl", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub og_image_url: Option<Option<String>>,
     #[serde(rename = "customCss", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub custom_css: Option<Option<String>>,
     #[serde(rename = "hideBranding", skip_serializing_if = "Option::is_none")]
     pub hide_branding: Option<bool>,
+    #[serde(rename = "linkSettings", skip_serializing_if = "Option::is_none")]
+    pub link_settings: Option<Box<models::PagesUpdateRequestLinkSettings>>,
 }
 
 impl PagesUpdateRequest {
@@ -28,8 +33,10 @@ impl PagesUpdateRequest {
         PagesUpdateRequest {
             seo_title: None,
             seo_description: None,
+            og_image_url: None,
             custom_css: None,
             hide_branding: None,
+            link_settings: None,
         }
     }
 }

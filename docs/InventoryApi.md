@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 ## inventory_set
 
-> serde_json::Value inventory_set(product_id, inventory_set_request)
+> serde_json::Value inventory_set(product_id, inventory_set_request, idempotency_key)
 Set a product’s stock. 0 marks it sold out; null means unlimited.
 
 ### Parameters
@@ -20,6 +20,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **product_id** | **String** |  | [required] |
 **inventory_set_request** | [**InventorySetRequest**](InventorySetRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

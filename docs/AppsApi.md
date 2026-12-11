@@ -21,7 +21,7 @@ Method | HTTP request | Description
 
 ## apps_create
 
-> serde_json::Value apps_create(apps_create_request)
+> serde_json::Value apps_create(apps_create_request, idempotency_key)
 Register an OAuth app owned by this account. It starts in development. The response carries the client secret, once.
 
 ### Parameters
@@ -30,6 +30,7 @@ Register an OAuth app owned by this account. It starts in development. The respo
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **apps_create_request** | [**AppsCreateRequest**](AppsCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -49,7 +50,7 @@ Name | Type | Description  | Required | Notes
 
 ## apps_delete
 
-> serde_json::Value apps_delete(app_id)
+> serde_json::Value apps_delete(app_id, idempotency_key)
 Delete the app. Every token it holds stops working and every creator who connected it is disconnected.
 
 ### Parameters
@@ -58,6 +59,7 @@ Delete the app. Every token it holds stops working and every creator who connect
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **app_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -130,7 +132,7 @@ This endpoint does not need any parameter.
 
 ## apps_rotate_secret
 
-> serde_json::Value apps_rotate_secret(app_id)
+> serde_json::Value apps_rotate_secret(app_id, idempotency_key)
 A new client secret, returned once. The old one keeps working for 24 hours.
 
 ### Parameters
@@ -139,6 +141,7 @@ A new client secret, returned once. The old one keeps working for 24 hours.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **app_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -158,7 +161,7 @@ Name | Type | Description  | Required | Notes
 
 ## apps_submit
 
-> serde_json::Value apps_submit(app_id)
+> serde_json::Value apps_submit(app_id, idempotency_key)
 Ask Linky Hub to review the app. Once approved, any creator can connect it.
 
 ### Parameters
@@ -167,6 +170,7 @@ Ask Linky Hub to review the app. Once approved, any creator can connect it.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **app_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -186,7 +190,7 @@ Name | Type | Description  | Required | Notes
 
 ## apps_update
 
-> serde_json::Value apps_update(app_id, apps_update_request)
+> serde_json::Value apps_update(app_id, apps_update_request, idempotency_key)
 Change an app’s listing and registration. Only the fields sent change; redirectUris and scopes replace the lists.
 
 ### Parameters
@@ -196,6 +200,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **app_id** | **String** |  | [required] |
 **apps_update_request** | [**AppsUpdateRequest**](AppsUpdateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -215,7 +220,7 @@ Name | Type | Description  | Required | Notes
 
 ## apps_webhook_delete
 
-> serde_json::Value apps_webhook_delete(app_id)
+> serde_json::Value apps_webhook_delete(app_id, idempotency_key)
 Remove the app’s webhook. Deliveries stop.
 
 ### Parameters
@@ -224,6 +229,7 @@ Remove the app’s webhook. Deliveries stop.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **app_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -271,7 +277,7 @@ Name | Type | Description  | Required | Notes
 
 ## apps_webhook_rotate_secret
 
-> serde_json::Value apps_webhook_rotate_secret(app_id)
+> serde_json::Value apps_webhook_rotate_secret(app_id, idempotency_key)
 A new signing secret, returned once. Deliveries are signed with both secrets until previousSecretExpiresAt (24 hours).
 
 ### Parameters
@@ -280,6 +286,7 @@ A new signing secret, returned once. Deliveries are signed with both secrets unt
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **app_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -299,7 +306,7 @@ Name | Type | Description  | Required | Notes
 
 ## apps_webhook_set
 
-> serde_json::Value apps_webhook_set(app_id, apps_webhook_set_request)
+> serde_json::Value apps_webhook_set(app_id, apps_webhook_set_request, idempotency_key)
 Set the app’s one webhook URL and events (https on a public host). The signing secret (whsec_…) is returned only when the webhook is first created; it is null on later calls.
 
 ### Parameters
@@ -309,6 +316,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **app_id** | **String** |  | [required] |
 **apps_webhook_set_request** | [**AppsWebhookSetRequest**](AppsWebhookSetRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -328,7 +336,7 @@ Name | Type | Description  | Required | Notes
 
 ## apps_webhook_test
 
-> serde_json::Value apps_webhook_test(app_id)
+> serde_json::Value apps_webhook_test(app_id, idempotency_key)
 Send one signed `ping` event to the webhook URL, about your own account. The answer describes the delivery attempt.
 
 ### Parameters
@@ -337,6 +345,7 @@ Send one signed `ping` event to the webhook URL, about your own account. The ans
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **app_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

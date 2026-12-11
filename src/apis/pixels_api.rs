@@ -40,15 +40,19 @@ pub enum PixelsSetError {
 }
 
 
-pub async fn pixels_delete(configuration: &configuration::Configuration, provider: &str) -> Result<serde_json::Value, Error<PixelsDeleteError>> {
+pub async fn pixels_delete(configuration: &configuration::Configuration, provider: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<PixelsDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_provider = provider;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/pixels/{provider}", configuration.base_path, provider=crate::apis::urlencode(p_path_provider));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -122,16 +126,20 @@ pub async fn pixels_list(configuration: &configuration::Configuration, ) -> Resu
     }
 }
 
-pub async fn pixels_set(configuration: &configuration::Configuration, provider: &str, pixels_set_request: models::PixelsSetRequest) -> Result<serde_json::Value, Error<PixelsSetError>> {
+pub async fn pixels_set(configuration: &configuration::Configuration, provider: &str, pixels_set_request: models::PixelsSetRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<PixelsSetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_provider = provider;
     let p_body_pixels_set_request = pixels_set_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/pixels/{provider}", configuration.base_path, provider=crate::apis::urlencode(p_path_provider));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

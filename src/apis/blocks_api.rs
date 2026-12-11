@@ -71,6 +71,22 @@ pub enum BlocksPasswordError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`blocks_style`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum BlocksStyleError {
+    DefaultResponse(models::ProfileGetDefaultResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`blocks_types`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum BlocksTypesError {
+    DefaultResponse(models::ProfileGetDefaultResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`blocks_update`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -80,16 +96,20 @@ pub enum BlocksUpdateError {
 }
 
 
-pub async fn blocks_audience(configuration: &configuration::Configuration, block_id: &str, blocks_audience_request: models::BlocksAudienceRequest) -> Result<serde_json::Value, Error<BlocksAudienceError>> {
+pub async fn blocks_audience(configuration: &configuration::Configuration, block_id: &str, blocks_audience_request: models::BlocksAudienceRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BlocksAudienceError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_block_id = block_id;
     let p_body_blocks_audience_request = blocks_audience_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/blocks/{blockId}/audience", configuration.base_path, blockId=crate::apis::urlencode(p_path_block_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -124,15 +144,19 @@ pub async fn blocks_audience(configuration: &configuration::Configuration, block
     }
 }
 
-pub async fn blocks_connect_chat(configuration: &configuration::Configuration, block_id: &str) -> Result<serde_json::Value, Error<BlocksConnectChatError>> {
+pub async fn blocks_connect_chat(configuration: &configuration::Configuration, block_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BlocksConnectChatError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_block_id = block_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/blocks/{blockId}/chat", configuration.base_path, blockId=crate::apis::urlencode(p_path_block_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -166,16 +190,20 @@ pub async fn blocks_connect_chat(configuration: &configuration::Configuration, b
     }
 }
 
-pub async fn blocks_create(configuration: &configuration::Configuration, page_id: &str, blocks_create_request: models::BlocksCreateRequest) -> Result<serde_json::Value, Error<BlocksCreateError>> {
+pub async fn blocks_create(configuration: &configuration::Configuration, page_id: &str, blocks_create_request: models::BlocksCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BlocksCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_page_id = page_id;
     let p_body_blocks_create_request = blocks_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/pages/{pageId}/blocks", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -210,15 +238,19 @@ pub async fn blocks_create(configuration: &configuration::Configuration, page_id
     }
 }
 
-pub async fn blocks_delete(configuration: &configuration::Configuration, block_id: &str) -> Result<serde_json::Value, Error<BlocksDeleteError>> {
+pub async fn blocks_delete(configuration: &configuration::Configuration, block_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BlocksDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_block_id = block_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/blocks/{blockId}", configuration.base_path, blockId=crate::apis::urlencode(p_path_block_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -252,15 +284,19 @@ pub async fn blocks_delete(configuration: &configuration::Configuration, block_i
     }
 }
 
-pub async fn blocks_duplicate(configuration: &configuration::Configuration, block_id: &str) -> Result<serde_json::Value, Error<BlocksDuplicateError>> {
+pub async fn blocks_duplicate(configuration: &configuration::Configuration, block_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BlocksDuplicateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_block_id = block_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/blocks/{blockId}/duplicate", configuration.base_path, blockId=crate::apis::urlencode(p_path_block_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -294,16 +330,20 @@ pub async fn blocks_duplicate(configuration: &configuration::Configuration, bloc
     }
 }
 
-pub async fn blocks_move(configuration: &configuration::Configuration, block_id: &str, blocks_move_request: models::BlocksMoveRequest) -> Result<serde_json::Value, Error<BlocksMoveError>> {
+pub async fn blocks_move(configuration: &configuration::Configuration, block_id: &str, blocks_move_request: models::BlocksMoveRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BlocksMoveError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_block_id = block_id;
     let p_body_blocks_move_request = blocks_move_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/blocks/{blockId}/move", configuration.base_path, blockId=crate::apis::urlencode(p_path_block_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -338,16 +378,20 @@ pub async fn blocks_move(configuration: &configuration::Configuration, block_id:
     }
 }
 
-pub async fn blocks_password(configuration: &configuration::Configuration, block_id: &str, blocks_password_request: models::BlocksPasswordRequest) -> Result<serde_json::Value, Error<BlocksPasswordError>> {
+pub async fn blocks_password(configuration: &configuration::Configuration, block_id: &str, blocks_password_request: models::BlocksPasswordRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BlocksPasswordError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_block_id = block_id;
     let p_body_blocks_password_request = blocks_password_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/blocks/{blockId}/password", configuration.base_path, blockId=crate::apis::urlencode(p_path_block_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -382,16 +426,108 @@ pub async fn blocks_password(configuration: &configuration::Configuration, block
     }
 }
 
-pub async fn blocks_update(configuration: &configuration::Configuration, block_id: &str, blocks_update_request: models::BlocksUpdateRequest) -> Result<serde_json::Value, Error<BlocksUpdateError>> {
+pub async fn blocks_style(configuration: &configuration::Configuration, block_id: &str, blocks_style_request: models::BlocksStyleRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BlocksStyleError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_block_id = block_id;
+    let p_body_blocks_style_request = blocks_style_request;
+    let p_header_idempotency_key = idempotency_key;
+
+    let uri_str = format!("{}/blocks/{blockId}/style", configuration.base_path, blockId=crate::apis::urlencode(p_path_block_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    if let Some(ref token) = configuration.oauth_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_blocks_style_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<BlocksStyleError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn blocks_types(configuration: &configuration::Configuration, ) -> Result<serde_json::Value, Error<BlocksTypesError>> {
+
+    let uri_str = format!("{}/block-types", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    if let Some(ref token) = configuration.oauth_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<BlocksTypesError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn blocks_update(configuration: &configuration::Configuration, block_id: &str, blocks_update_request: models::BlocksUpdateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BlocksUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_block_id = block_id;
     let p_body_blocks_update_request = blocks_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/blocks/{blockId}", configuration.base_path, blockId=crate::apis::urlencode(p_path_block_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

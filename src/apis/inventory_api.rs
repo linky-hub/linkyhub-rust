@@ -24,16 +24,20 @@ pub enum InventorySetError {
 }
 
 
-pub async fn inventory_set(configuration: &configuration::Configuration, product_id: &str, inventory_set_request: models::InventorySetRequest) -> Result<serde_json::Value, Error<InventorySetError>> {
+pub async fn inventory_set(configuration: &configuration::Configuration, product_id: &str, inventory_set_request: models::InventorySetRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<InventorySetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_product_id = product_id;
     let p_body_inventory_set_request = inventory_set_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/products/{productId}/inventory", configuration.base_path, productId=crate::apis::urlencode(p_path_product_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

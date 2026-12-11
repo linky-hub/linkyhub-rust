@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## import_apply
 
-> serde_json::Value import_apply(import_apply_request)
+> serde_json::Value import_apply(import_apply_request, idempotency_key)
 Add reviewed links to the page as link blocks; replaceExisting first deletes every link block.
 
 ### Parameters
@@ -20,6 +20,7 @@ Add reviewed links to the page as link blocks; replaceExisting first deletes eve
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **import_apply_request** | [**ImportApplyRequest**](ImportApplyRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -39,7 +40,7 @@ Name | Type | Description  | Required | Notes
 
 ## import_preview
 
-> serde_json::Value import_preview(import_preview_request)
+> serde_json::Value import_preview(import_preview_request, idempotency_key)
 Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
 
 ### Parameters
@@ -48,6 +49,7 @@ Read the links off a public Linktree, Beacons or bio.link page. Writes nothing.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **import_preview_request** | [**ImportPreviewRequest**](ImportPreviewRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

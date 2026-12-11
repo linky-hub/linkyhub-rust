@@ -48,15 +48,19 @@ pub enum LinksUpdateError {
 }
 
 
-pub async fn links_create(configuration: &configuration::Configuration, links_create_request: models::LinksCreateRequest) -> Result<serde_json::Value, Error<LinksCreateError>> {
+pub async fn links_create(configuration: &configuration::Configuration, links_create_request: models::LinksCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<LinksCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_links_create_request = links_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/links", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -91,15 +95,19 @@ pub async fn links_create(configuration: &configuration::Configuration, links_cr
     }
 }
 
-pub async fn links_delete(configuration: &configuration::Configuration, link_id: &str) -> Result<serde_json::Value, Error<LinksDeleteError>> {
+pub async fn links_delete(configuration: &configuration::Configuration, link_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<LinksDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_link_id = link_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/links/{linkId}", configuration.base_path, linkId=crate::apis::urlencode(p_path_link_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -173,16 +181,20 @@ pub async fn links_list(configuration: &configuration::Configuration, ) -> Resul
     }
 }
 
-pub async fn links_update(configuration: &configuration::Configuration, link_id: &str, links_update_request: models::LinksUpdateRequest) -> Result<serde_json::Value, Error<LinksUpdateError>> {
+pub async fn links_update(configuration: &configuration::Configuration, link_id: &str, links_update_request: models::LinksUpdateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<LinksUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_link_id = link_id;
     let p_body_links_update_request = links_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/links/{linkId}", configuration.base_path, linkId=crate::apis::urlencode(p_path_link_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

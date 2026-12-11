@@ -27,6 +27,8 @@ pub struct PagesThemeRequestTheme {
     pub font_family: String,
     #[serde(rename = "fontSource")]
     pub font_source: FontSource,
+    #[serde(rename = "typography", skip_serializing_if = "Option::is_none")]
+    pub typography: Option<Box<models::PagesThemeRequestThemeTypography>>,
     #[serde(rename = "layout")]
     pub layout: Layout,
     #[serde(rename = "buttonStyle")]
@@ -41,6 +43,12 @@ pub struct PagesThemeRequestTheme {
     pub background_video_url: Option<Option<String>>,
     #[serde(rename = "backgroundConfig", skip_serializing_if = "Option::is_none")]
     pub background_config: Option<serde_json::Value>,
+    #[serde(rename = "motion", skip_serializing_if = "Option::is_none")]
+    pub motion: Option<Box<models::PagesThemeRequestThemeMotion>>,
+    #[serde(rename = "responsive", skip_serializing_if = "Option::is_none")]
+    pub responsive: Option<Box<models::PagesThemeRequestThemeResponsive>>,
+    #[serde(rename = "components", skip_serializing_if = "Option::is_none")]
+    pub components: Option<Box<models::PagesThemeRequestThemeComponents>>,
 }
 
 impl PagesThemeRequestTheme {
@@ -53,6 +61,7 @@ impl PagesThemeRequestTheme {
             secondary_color,
             font_family,
             font_source,
+            typography: None,
             layout,
             button_style,
             button_radius,
@@ -60,6 +69,9 @@ impl PagesThemeRequestTheme {
             background_image_url: None,
             background_video_url: None,
             background_config: None,
+            motion: None,
+            responsive: None,
+            components: None,
         }
     }
 }
@@ -70,6 +82,8 @@ pub enum FontSource {
     System,
     #[serde(rename = "google")]
     Google,
+    #[serde(rename = "custom")]
+    Custom,
 }
 
 impl Default for FontSource {

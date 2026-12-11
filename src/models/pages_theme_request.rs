@@ -15,12 +15,16 @@ use serde::{Deserialize, Serialize};
 pub struct PagesThemeRequest {
     #[serde(rename = "theme")]
     pub theme: Box<models::PagesThemeRequestTheme>,
+    /// Write the theme into the page’s draft instead of the live page; see drafts.publish.
+    #[serde(rename = "draft", skip_serializing_if = "Option::is_none")]
+    pub draft: Option<bool>,
 }
 
 impl PagesThemeRequest {
     pub fn new(theme: models::PagesThemeRequestTheme) -> PagesThemeRequest {
         PagesThemeRequest {
             theme: Box::new(theme),
+            draft: None,
         }
     }
 }

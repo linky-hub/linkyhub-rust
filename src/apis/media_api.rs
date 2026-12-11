@@ -15,6 +15,14 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
+/// struct for typed errors of method [`media_fonts`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum MediaFontsError {
+    DefaultResponse(models::ProfileGetDefaultResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`media_upload`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -23,16 +31,81 @@ pub enum MediaUploadError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`media_videos`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum MediaVideosError {
+    DefaultResponse(models::ProfileGetDefaultResponse),
+    UnknownValue(serde_json::Value),
+}
 
-pub async fn media_upload(configuration: &configuration::Configuration, file: &str) -> Result<serde_json::Value, Error<MediaUploadError>> {
+
+pub async fn media_fonts(configuration: &configuration::Configuration, file: &str, idempotency_key: Option<&str>, family: Option<&str>) -> Result<serde_json::Value, Error<MediaFontsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_form_file = file;
+    let p_header_idempotency_key = idempotency_key;
+    let p_form_family = family;
+
+    let uri_str = format!("{}/media/fonts", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    if let Some(ref token) = configuration.oauth_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    let mut multipart_form = reqwest::multipart::Form::new();
+    multipart_form = multipart_form.text("file", p_form_file.to_string());
+    if let Some(param_value) = p_form_family {
+        multipart_form = multipart_form.text("family", param_value.to_string());
+    }
+    req_builder = req_builder.multipart(multipart_form);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<MediaFontsError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn media_upload(configuration: &configuration::Configuration, file: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<MediaUploadError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_form_file = file;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/media", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -65,6 +138,71 @@ pub async fn media_upload(configuration: &configuration::Configuration, file: &s
     } else {
         let content = resp.text().await?;
         let entity: Option<MediaUploadError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn media_videos(configuration: &configuration::Configuration, file: &str, idempotency_key: Option<&str>, width: Option<i32>, start: Option<f64>, duration: Option<f64>, mute: Option<bool>) -> Result<serde_json::Value, Error<MediaVideosError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_form_file = file;
+    let p_header_idempotency_key = idempotency_key;
+    let p_form_width = width;
+    let p_form_start = start;
+    let p_form_duration = duration;
+    let p_form_mute = mute;
+
+    let uri_str = format!("{}/media/videos", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    if let Some(ref token) = configuration.oauth_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    let mut multipart_form = reqwest::multipart::Form::new();
+    multipart_form = multipart_form.text("file", p_form_file.to_string());
+    if let Some(param_value) = p_form_width {
+        multipart_form = multipart_form.text("width", param_value.to_string());
+    }
+    if let Some(param_value) = p_form_start {
+        multipart_form = multipart_form.text("start", param_value.to_string());
+    }
+    if let Some(param_value) = p_form_duration {
+        multipart_form = multipart_form.text("duration", param_value.to_string());
+    }
+    if let Some(param_value) = p_form_mute {
+        multipart_form = multipart_form.text("mute", param_value.to_string());
+    }
+    req_builder = req_builder.multipart(multipart_form);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<MediaVideosError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }

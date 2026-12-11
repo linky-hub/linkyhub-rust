@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## social_connect
 
-> serde_json::Value social_connect(social_connect_request)
+> serde_json::Value social_connect(social_connect_request, idempotency_key)
 Connect a public profile by handle. It is synced once straight away; a handle that never resolves is refused.
 
 ### Parameters
@@ -22,6 +22,7 @@ Connect a public profile by handle. It is synced once straight away; a handle th
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **social_connect_request** | [**SocialConnectRequest**](SocialConnectRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -41,7 +42,7 @@ Name | Type | Description  | Required | Notes
 
 ## social_disconnect
 
-> serde_json::Value social_disconnect(account_id)
+> serde_json::Value social_disconnect(account_id, idempotency_key)
 Remove a connected account and its synced posts.
 
 ### Parameters
@@ -50,6 +51,7 @@ Remove a connected account and its synced posts.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **account_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -94,7 +96,7 @@ This endpoint does not need any parameter.
 
 ## social_sync
 
-> serde_json::Value social_sync(account_id)
+> serde_json::Value social_sync(account_id, idempotency_key)
 Refresh a connected account now. It also refreshes hourly on its own.
 
 ### Parameters
@@ -103,6 +105,7 @@ Refresh a connected account now. It also refreshes hourly on its own.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **account_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

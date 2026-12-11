@@ -14,6 +14,6 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let links = links_api::links_list(&config).await?;
     println!("{} links", links.data.len());
 
-    links_api::links_create(&config, LinksCreateRequest::new("https://example.com".into())).await?;
+    links_api::links_create(&config, LinksCreateRequest::new("https://example.com".into()), None).await?;
     Ok(())
 }

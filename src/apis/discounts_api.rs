@@ -48,15 +48,19 @@ pub enum DiscountsUpdateError {
 }
 
 
-pub async fn discounts_create(configuration: &configuration::Configuration, discounts_create_request: models::DiscountsCreateRequest) -> Result<serde_json::Value, Error<DiscountsCreateError>> {
+pub async fn discounts_create(configuration: &configuration::Configuration, discounts_create_request: models::DiscountsCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<DiscountsCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_discounts_create_request = discounts_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/discounts", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -91,15 +95,19 @@ pub async fn discounts_create(configuration: &configuration::Configuration, disc
     }
 }
 
-pub async fn discounts_delete(configuration: &configuration::Configuration, discount_id: &str) -> Result<serde_json::Value, Error<DiscountsDeleteError>> {
+pub async fn discounts_delete(configuration: &configuration::Configuration, discount_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<DiscountsDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_discount_id = discount_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/discounts/{discountId}", configuration.base_path, discountId=crate::apis::urlencode(p_path_discount_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -173,16 +181,20 @@ pub async fn discounts_list(configuration: &configuration::Configuration, ) -> R
     }
 }
 
-pub async fn discounts_update(configuration: &configuration::Configuration, discount_id: &str, discounts_update_request: models::DiscountsUpdateRequest) -> Result<serde_json::Value, Error<DiscountsUpdateError>> {
+pub async fn discounts_update(configuration: &configuration::Configuration, discount_id: &str, discounts_update_request: models::DiscountsUpdateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<DiscountsUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_discount_id = discount_id;
     let p_body_discounts_update_request = discounts_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/discounts/{discountId}", configuration.base_path, discountId=crate::apis::urlencode(p_path_discount_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

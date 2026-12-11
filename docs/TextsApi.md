@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 ## texts_create
 
-> serde_json::Value texts_create(texts_create_request)
+> serde_json::Value texts_create(texts_create_request, idempotency_key)
 Draft a text broadcast to the text list.
 
 ### Parameters
@@ -26,6 +26,7 @@ Draft a text broadcast to the text list.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **texts_create_request** | [**TextsCreateRequest**](TextsCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -45,7 +46,7 @@ Name | Type | Description  | Required | Notes
 
 ## texts_delete
 
-> serde_json::Value texts_delete(text_id)
+> serde_json::Value texts_delete(text_id, idempotency_key)
 Delete a text broadcast that has not been sent. Sent ones stay as a record.
 
 ### Parameters
@@ -54,6 +55,7 @@ Delete a text broadcast that has not been sent. Sent ones stay as a record.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **text_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -98,7 +100,7 @@ This endpoint does not need any parameter.
 
 ## texts_measure
 
-> serde_json::Value texts_measure(texts_measure_request)
+> serde_json::Value texts_measure(texts_measure_request, idempotency_key)
 How many SMS segments a message takes, before anything is saved.
 
 ### Parameters
@@ -107,6 +109,7 @@ How many SMS segments a message takes, before anything is saved.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **texts_measure_request** | [**TextsMeasureRequest**](TextsMeasureRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -126,7 +129,7 @@ Name | Type | Description  | Required | Notes
 
 ## texts_send
 
-> serde_json::Value texts_send(text_id)
+> serde_json::Value texts_send(text_id, idempotency_key)
 Send a drafted text broadcast through Hermetica.
 
 ### Parameters
@@ -135,6 +138,7 @@ Send a drafted text broadcast through Hermetica.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **text_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -154,7 +158,7 @@ Name | Type | Description  | Required | Notes
 
 ## texts_subscribers_create
 
-> serde_json::Value texts_subscribers_create(texts_subscribers_create_request)
+> serde_json::Value texts_subscribers_create(texts_subscribers_create_request, idempotency_key)
 Add a phone number to the text list, recording the consent wording the person agreed to.
 
 ### Parameters
@@ -163,6 +167,7 @@ Add a phone number to the text list, recording the consent wording the person ag
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **texts_subscribers_create_request** | [**TextsSubscribersCreateRequest**](TextsSubscribersCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -207,7 +212,7 @@ This endpoint does not need any parameter.
 
 ## texts_subscribers_opt_out
 
-> serde_json::Value texts_subscribers_opt_out(texts_subscribers_opt_out_request)
+> serde_json::Value texts_subscribers_opt_out(texts_subscribers_opt_out_request, idempotency_key)
 Stop texting a number. Idempotent; the consent record is kept.
 
 ### Parameters
@@ -216,6 +221,7 @@ Stop texting a number. Idempotent; the consent record is kept.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **texts_subscribers_opt_out_request** | [**TextsSubscribersOptOutRequest**](TextsSubscribersOptOutRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

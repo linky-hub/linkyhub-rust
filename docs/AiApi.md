@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## ai_bio
 
-> serde_json::Value ai_bio(ai_bio_request)
+> serde_json::Value ai_bio(ai_bio_request, idempotency_key)
 Draft bios, calls to action and improvements. Nothing is saved; apply a bio with profile.update.
 
 ### Parameters
@@ -20,6 +20,7 @@ Draft bios, calls to action and improvements. Nothing is saved; apply a bio with
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **ai_bio_request** | [**AiBioRequest**](AiBioRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -39,12 +40,15 @@ Name | Type | Description  | Required | Notes
 
 ## ai_optimize
 
-> serde_json::Value ai_optimize()
+> serde_json::Value ai_optimize(idempotency_key)
 Review the creator’s page and suggest improvements. Nothing is changed.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 ## subscribers_delete
 
-> serde_json::Value subscribers_delete(subscriber_id)
+> serde_json::Value subscribers_delete(subscriber_id, idempotency_key)
 Remove someone from the email list.
 
 ### Parameters
@@ -21,6 +21,7 @@ Remove someone from the email list.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **subscriber_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

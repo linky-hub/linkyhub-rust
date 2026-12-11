@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## discounts_create
 
-> serde_json::Value discounts_create(discounts_create_request)
+> serde_json::Value discounts_create(discounts_create_request, idempotency_key)
 Create a code buyers enter at checkout. Live immediately; it costs the creator real money.
 
 ### Parameters
@@ -22,6 +22,7 @@ Create a code buyers enter at checkout. Live immediately; it costs the creator r
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **discounts_create_request** | [**DiscountsCreateRequest**](DiscountsCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -41,7 +42,7 @@ Name | Type | Description  | Required | Notes
 
 ## discounts_delete
 
-> serde_json::Value discounts_delete(discount_id)
+> serde_json::Value discounts_delete(discount_id, idempotency_key)
 Delete a code. Orders that used it keep their price.
 
 ### Parameters
@@ -50,6 +51,7 @@ Delete a code. Orders that used it keep their price.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **discount_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -94,7 +96,7 @@ This endpoint does not need any parameter.
 
 ## discounts_update
 
-> serde_json::Value discounts_update(discount_id, discounts_update_request)
+> serde_json::Value discounts_update(discount_id, discounts_update_request, idempotency_key)
 Switch a code on or off.
 
 ### Parameters
@@ -104,6 +106,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **discount_id** | **String** |  | [required] |
 **discounts_update_request** | [**DiscountsUpdateRequest**](DiscountsUpdateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

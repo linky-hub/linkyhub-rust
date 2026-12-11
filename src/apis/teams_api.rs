@@ -162,16 +162,20 @@ pub async fn teams_branding_get(configuration: &configuration::Configuration, te
     }
 }
 
-pub async fn teams_branding_update(configuration: &configuration::Configuration, team_id: &str, teams_branding_update_request: models::TeamsBrandingUpdateRequest) -> Result<serde_json::Value, Error<TeamsBrandingUpdateError>> {
+pub async fn teams_branding_update(configuration: &configuration::Configuration, team_id: &str, teams_branding_update_request: models::TeamsBrandingUpdateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TeamsBrandingUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_team_id = team_id;
     let p_body_teams_branding_update_request = teams_branding_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/teams/{teamId}/branding", configuration.base_path, teamId=crate::apis::urlencode(p_path_team_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -206,15 +210,19 @@ pub async fn teams_branding_update(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn teams_create(configuration: &configuration::Configuration, teams_create_request: models::TeamsCreateRequest) -> Result<serde_json::Value, Error<TeamsCreateError>> {
+pub async fn teams_create(configuration: &configuration::Configuration, teams_create_request: models::TeamsCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TeamsCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_teams_create_request = teams_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/teams", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -249,15 +257,19 @@ pub async fn teams_create(configuration: &configuration::Configuration, teams_cr
     }
 }
 
-pub async fn teams_delete(configuration: &configuration::Configuration, team_id: &str) -> Result<serde_json::Value, Error<TeamsDeleteError>> {
+pub async fn teams_delete(configuration: &configuration::Configuration, team_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TeamsDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_team_id = team_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/teams/{teamId}", configuration.base_path, teamId=crate::apis::urlencode(p_path_team_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -333,16 +345,20 @@ pub async fn teams_get(configuration: &configuration::Configuration, team_id: &s
     }
 }
 
-pub async fn teams_invites_create(configuration: &configuration::Configuration, team_id: &str, teams_invites_create_request: models::TeamsInvitesCreateRequest) -> Result<serde_json::Value, Error<TeamsInvitesCreateError>> {
+pub async fn teams_invites_create(configuration: &configuration::Configuration, team_id: &str, teams_invites_create_request: models::TeamsInvitesCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TeamsInvitesCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_team_id = team_id;
     let p_body_teams_invites_create_request = teams_invites_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/teams/{teamId}/invites", configuration.base_path, teamId=crate::apis::urlencode(p_path_team_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -377,16 +393,20 @@ pub async fn teams_invites_create(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn teams_invites_delete(configuration: &configuration::Configuration, team_id: &str, invite_id: &str) -> Result<serde_json::Value, Error<TeamsInvitesDeleteError>> {
+pub async fn teams_invites_delete(configuration: &configuration::Configuration, team_id: &str, invite_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TeamsInvitesDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_team_id = team_id;
     let p_path_invite_id = invite_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/teams/{teamId}/invites/{inviteId}", configuration.base_path, teamId=crate::apis::urlencode(p_path_team_id), inviteId=crate::apis::urlencode(p_path_invite_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -460,16 +480,20 @@ pub async fn teams_list(configuration: &configuration::Configuration, ) -> Resul
     }
 }
 
-pub async fn teams_members_delete(configuration: &configuration::Configuration, team_id: &str, member_user_id: &str) -> Result<serde_json::Value, Error<TeamsMembersDeleteError>> {
+pub async fn teams_members_delete(configuration: &configuration::Configuration, team_id: &str, member_user_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TeamsMembersDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_team_id = team_id;
     let p_path_member_user_id = member_user_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/teams/{teamId}/members/{memberUserId}", configuration.base_path, teamId=crate::apis::urlencode(p_path_team_id), memberUserId=crate::apis::urlencode(p_path_member_user_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -503,17 +527,21 @@ pub async fn teams_members_delete(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn teams_members_update(configuration: &configuration::Configuration, team_id: &str, member_user_id: &str, teams_members_update_request: models::TeamsMembersUpdateRequest) -> Result<serde_json::Value, Error<TeamsMembersUpdateError>> {
+pub async fn teams_members_update(configuration: &configuration::Configuration, team_id: &str, member_user_id: &str, teams_members_update_request: models::TeamsMembersUpdateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TeamsMembersUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_team_id = team_id;
     let p_path_member_user_id = member_user_id;
     let p_body_teams_members_update_request = teams_members_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/teams/{teamId}/members/{memberUserId}", configuration.base_path, teamId=crate::apis::urlencode(p_path_team_id), memberUserId=crate::apis::urlencode(p_path_member_user_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -548,16 +576,20 @@ pub async fn teams_members_update(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn teams_profiles_create(configuration: &configuration::Configuration, team_id: &str, teams_profiles_create_request: models::TeamsProfilesCreateRequest) -> Result<serde_json::Value, Error<TeamsProfilesCreateError>> {
+pub async fn teams_profiles_create(configuration: &configuration::Configuration, team_id: &str, teams_profiles_create_request: models::TeamsProfilesCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TeamsProfilesCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_team_id = team_id;
     let p_body_teams_profiles_create_request = teams_profiles_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/teams/{teamId}/profiles", configuration.base_path, teamId=crate::apis::urlencode(p_path_team_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -634,16 +666,20 @@ pub async fn teams_profiles_list(configuration: &configuration::Configuration, t
     }
 }
 
-pub async fn teams_update(configuration: &configuration::Configuration, team_id: &str, teams_create_request: models::TeamsCreateRequest) -> Result<serde_json::Value, Error<TeamsUpdateError>> {
+pub async fn teams_update(configuration: &configuration::Configuration, team_id: &str, teams_create_request: models::TeamsCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TeamsUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_team_id = team_id;
     let p_body_teams_create_request = teams_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/teams/{teamId}", configuration.base_path, teamId=crate::apis::urlencode(p_path_team_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

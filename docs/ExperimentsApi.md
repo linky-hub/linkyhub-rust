@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 ## experiments_create
 
-> serde_json::Value experiments_create(experiments_create_request)
+> serde_json::Value experiments_create(experiments_create_request, idempotency_key)
 Start an A/B test on a block (stopped until started). Both variants begin as the block’s current settings.
 
 ### Parameters
@@ -25,6 +25,7 @@ Start an A/B test on a block (stopped until started). Both variants begin as the
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experiments_create_request** | [**ExperimentsCreateRequest**](ExperimentsCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -44,7 +45,7 @@ Name | Type | Description  | Required | Notes
 
 ## experiments_delete
 
-> serde_json::Value experiments_delete(experiment_id)
+> serde_json::Value experiments_delete(experiment_id, idempotency_key)
 Delete a test and its numbers. The block keeps its current settings.
 
 ### Parameters
@@ -53,6 +54,7 @@ Delete a test and its numbers. The block keeps its current settings.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experiment_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -97,7 +99,7 @@ This endpoint does not need any parameter.
 
 ## experiments_promote
 
-> serde_json::Value experiments_promote(experiment_id, experiments_promote_request)
+> serde_json::Value experiments_promote(experiment_id, experiments_promote_request, idempotency_key)
 Make a variant the block’s real settings and stop the test.
 
 ### Parameters
@@ -107,6 +109,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experiment_id** | **String** |  | [required] |
 **experiments_promote_request** | [**ExperimentsPromoteRequest**](ExperimentsPromoteRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -126,7 +129,7 @@ Name | Type | Description  | Required | Notes
 
 ## experiments_start
 
-> serde_json::Value experiments_start(experiment_id)
+> serde_json::Value experiments_start(experiment_id, idempotency_key)
 Start (or resume) showing the variants to visitors.
 
 ### Parameters
@@ -135,6 +138,7 @@ Start (or resume) showing the variants to visitors.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experiment_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -154,7 +158,7 @@ Name | Type | Description  | Required | Notes
 
 ## experiments_stop
 
-> serde_json::Value experiments_stop(experiment_id)
+> serde_json::Value experiments_stop(experiment_id, idempotency_key)
 Stop the test; every visitor sees the block as it is.
 
 ### Parameters
@@ -163,6 +167,7 @@ Stop the test; every visitor sees the block as it is.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **experiment_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -182,7 +187,7 @@ Name | Type | Description  | Required | Notes
 
 ## experiments_update_variant
 
-> serde_json::Value experiments_update_variant(variant_id, experiments_update_variant_request)
+> serde_json::Value experiments_update_variant(variant_id, experiments_update_variant_request, idempotency_key)
 Change a variant’s block settings and its share of traffic.
 
 ### Parameters
@@ -192,6 +197,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **variant_id** | **String** |  | [required] |
 **experiments_update_variant_request** | [**ExperimentsUpdateVariantRequest**](ExperimentsUpdateVariantRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

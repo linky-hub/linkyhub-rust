@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 ## broadcasts_cancel
 
-> serde_json::Value broadcasts_cancel(broadcast_id)
+> serde_json::Value broadcasts_cancel(broadcast_id, idempotency_key)
 Stop a broadcast that has not started going out.
 
 ### Parameters
@@ -25,6 +25,7 @@ Stop a broadcast that has not started going out.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **broadcast_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -44,7 +45,7 @@ Name | Type | Description  | Required | Notes
 
 ## broadcasts_create
 
-> serde_json::Value broadcasts_create(broadcasts_create_request)
+> serde_json::Value broadcasts_create(broadcasts_create_request, idempotency_key)
 Draft an email to the creator’s subscribers. Nothing is sent until it is scheduled.
 
 ### Parameters
@@ -53,6 +54,7 @@ Draft an email to the creator’s subscribers. Nothing is sent until it is sched
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **broadcasts_create_request** | [**BroadcastsCreateRequest**](BroadcastsCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -125,7 +127,7 @@ This endpoint does not need any parameter.
 
 ## broadcasts_schedule
 
-> serde_json::Value broadcasts_schedule(broadcast_id, broadcasts_schedule_request)
+> serde_json::Value broadcasts_schedule(broadcast_id, broadcasts_schedule_request, idempotency_key)
 Send a broadcast now, or at a time. It goes to every subscribed address.
 
 ### Parameters
@@ -135,6 +137,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **broadcast_id** | **String** |  | [required] |
 **broadcasts_schedule_request** | [**BroadcastsScheduleRequest**](BroadcastsScheduleRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -154,7 +157,7 @@ Name | Type | Description  | Required | Notes
 
 ## broadcasts_test
 
-> serde_json::Value broadcasts_test(broadcast_id)
+> serde_json::Value broadcasts_test(broadcast_id, idempotency_key)
 Email a broadcast to the creator’s own address only, marked as a test.
 
 ### Parameters
@@ -163,6 +166,7 @@ Email a broadcast to the creator’s own address only, marked as a test.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **broadcast_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -182,7 +186,7 @@ Name | Type | Description  | Required | Notes
 
 ## broadcasts_update
 
-> serde_json::Value broadcasts_update(broadcast_id, broadcasts_update_request)
+> serde_json::Value broadcasts_update(broadcast_id, broadcasts_update_request, idempotency_key)
 Rewrite a draft broadcast. Cancel a scheduled one first, as the dashboard does.
 
 ### Parameters
@@ -192,6 +196,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **broadcast_id** | **String** |  | [required] |
 **broadcasts_update_request** | [**BroadcastsUpdateRequest**](BroadcastsUpdateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

@@ -32,15 +32,19 @@ pub enum TestOrdersRefundError {
 }
 
 
-pub async fn test_orders_create(configuration: &configuration::Configuration, test_orders_create_request: models::TestOrdersCreateRequest) -> Result<serde_json::Value, Error<TestOrdersCreateError>> {
+pub async fn test_orders_create(configuration: &configuration::Configuration, test_orders_create_request: models::TestOrdersCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TestOrdersCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_test_orders_create_request = test_orders_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/test/orders", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -75,16 +79,20 @@ pub async fn test_orders_create(configuration: &configuration::Configuration, te
     }
 }
 
-pub async fn test_orders_refund(configuration: &configuration::Configuration, order_id: &str, orders_refund_request: models::OrdersRefundRequest) -> Result<serde_json::Value, Error<TestOrdersRefundError>> {
+pub async fn test_orders_refund(configuration: &configuration::Configuration, order_id: &str, orders_refund_request: models::OrdersRefundRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TestOrdersRefundError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_order_id = order_id;
     let p_body_orders_refund_request = orders_refund_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/test/orders/{orderId}/refunds", configuration.base_path, orderId=crate::apis::urlencode(p_path_order_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

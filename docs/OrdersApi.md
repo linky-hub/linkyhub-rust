@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 ## orders_fulfil
 
-> serde_json::Value orders_fulfil(order_id, orders_fulfil_request)
+> serde_json::Value orders_fulfil(order_id, orders_fulfil_request, idempotency_key)
 Mark a paid order fulfilled (shipped), with optional tracking. Calling it again replaces the tracking.
 
 ### Parameters
@@ -26,6 +26,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **order_id** | **String** |  | [required] |
 **orders_fulfil_request** | [**OrdersFulfilRequest**](OrdersFulfilRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -73,7 +74,7 @@ Name | Type | Description  | Required | Notes
 
 ## orders_grant_downloads
 
-> serde_json::Value orders_grant_downloads(order_id, orders_grant_downloads_request)
+> serde_json::Value orders_grant_downloads(order_id, orders_grant_downloads_request, idempotency_key)
 Give a buyer more downloads and a fresh 30-day window.
 
 ### Parameters
@@ -83,6 +84,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **order_id** | **String** |  | [required] |
 **orders_grant_downloads_request** | [**OrdersGrantDownloadsRequest**](OrdersGrantDownloadsRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -193,7 +195,7 @@ Name | Type | Description  | Required | Notes
 
 ## orders_resend_receipt
 
-> serde_json::Value orders_resend_receipt(order_id)
+> serde_json::Value orders_resend_receipt(order_id, idempotency_key)
 Email the buyer their receipt again.
 
 ### Parameters
@@ -202,6 +204,7 @@ Email the buyer their receipt again.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **order_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

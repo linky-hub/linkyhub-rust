@@ -60,6 +60,8 @@ pub enum Platform {
     Reddit,
     #[serde(rename = "TUMBLR")]
     Tumblr,
+    #[serde(rename = "DAILYMOTION")]
+    Dailymotion,
     #[serde(rename = "BLUESKY")]
     Bluesky,
     #[serde(rename = "MASTODON")]
@@ -104,6 +106,18 @@ pub enum Platform {
     Amazon,
     #[serde(rename = "KICKSTARTER")]
     Kickstarter,
+    #[serde(rename = "EBAY")]
+    Ebay,
+    #[serde(rename = "POSHMARK")]
+    Poshmark,
+    #[serde(rename = "MERCARI")]
+    Mercari,
+    #[serde(rename = "DEPOP")]
+    Depop,
+    #[serde(rename = "GRAILED")]
+    Grailed,
+    #[serde(rename = "VINTED")]
+    Vinted,
     #[serde(rename = "VIMEO")]
     Vimeo,
     #[serde(rename = "RUMBLE")]
@@ -128,6 +142,18 @@ pub enum Platform {
     Cameo,
     #[serde(rename = "CALENDLY")]
     Calendly,
+    #[serde(rename = "WHOP")]
+    Whop,
+    #[serde(rename = "APP_STORE")]
+    AppStore,
+    #[serde(rename = "GOOGLE_PLAY")]
+    GooglePlay,
+    #[serde(rename = "CHROME_EXTENSION")]
+    ChromeExtension,
+    #[serde(rename = "EDGE_ADDON")]
+    EdgeAddon,
+    #[serde(rename = "FIREFOX_ADDON")]
+    FirefoxAddon,
     #[serde(rename = "EMAIL")]
     Email,
     #[serde(rename = "PHONE")]

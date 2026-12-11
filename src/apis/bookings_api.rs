@@ -80,15 +80,19 @@ pub async fn bookings_availability_get(configuration: &configuration::Configurat
     }
 }
 
-pub async fn bookings_availability_set(configuration: &configuration::Configuration, bookings_availability_set_request: models::BookingsAvailabilitySetRequest) -> Result<serde_json::Value, Error<BookingsAvailabilitySetError>> {
+pub async fn bookings_availability_set(configuration: &configuration::Configuration, bookings_availability_set_request: models::BookingsAvailabilitySetRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BookingsAvailabilitySetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_bookings_availability_set_request = bookings_availability_set_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/bookings/availability", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

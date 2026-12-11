@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## links_create
 
-> serde_json::Value links_create(links_create_request)
+> serde_json::Value links_create(links_create_request, idempotency_key)
 Create a short link to a public URL. The slug is generated unless given.
 
 ### Parameters
@@ -22,6 +22,7 @@ Create a short link to a public URL. The slug is generated unless given.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **links_create_request** | [**LinksCreateRequest**](LinksCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -41,7 +42,7 @@ Name | Type | Description  | Required | Notes
 
 ## links_delete
 
-> serde_json::Value links_delete(link_id)
+> serde_json::Value links_delete(link_id, idempotency_key)
 Delete a short link. Anyone following it afterwards gets a 404.
 
 ### Parameters
@@ -50,6 +51,7 @@ Delete a short link. Anyone following it afterwards gets a 404.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **link_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -94,7 +96,7 @@ This endpoint does not need any parameter.
 
 ## links_update
 
-> serde_json::Value links_update(link_id, links_update_request)
+> serde_json::Value links_update(link_id, links_update_request, idempotency_key)
 Change where a short link points, its title, or switch it off.
 
 ### Parameters
@@ -104,6 +106,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **link_id** | **String** |  | [required] |
 **links_update_request** | [**LinksUpdateRequest**](LinksUpdateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

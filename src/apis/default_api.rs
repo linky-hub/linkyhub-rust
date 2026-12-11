@@ -29,6 +29,13 @@ pub enum WebhookInventoryLowError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`webhook_link_clicked`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum WebhookLinkClickedError {
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`webhook_order_fulfilled`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -113,6 +120,32 @@ pub async fn webhook_inventory_low(configuration: &configuration::Configuration,
     } else {
         let content = resp.text().await?;
         let entity: Option<WebhookInventoryLowError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn webhook_link_clicked(configuration: &configuration::Configuration, webhook_order_paid_request: Option<models::WebhookOrderPaidRequest>) -> Result<(), Error<WebhookLinkClickedError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_webhook_order_paid_request = webhook_order_paid_request;
+
+    let uri_str = format!("{}/link.clicked", configuration.base_path);
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    req_builder = req_builder.json(&p_body_webhook_order_paid_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        Ok(())
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<WebhookLinkClickedError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
