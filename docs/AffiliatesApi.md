@@ -39,7 +39,7 @@ This endpoint does not need any parameter.
 
 ## affiliates_mark_paid
 
-> serde_json::Value affiliates_mark_paid(affiliate_id)
+> serde_json::Value affiliates_mark_paid(affiliate_id, idempotency_key)
 Record that what an affiliate is owed has been paid. A bookkeeping mark; no money moves.
 
 ### Parameters
@@ -48,6 +48,7 @@ Record that what an affiliate is owed has been paid. A bookkeeping mark; no mone
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **affiliate_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -92,7 +93,7 @@ This endpoint does not need any parameter.
 
 ## affiliates_program_set
 
-> serde_json::Value affiliates_program_set(affiliates_program_set_request)
+> serde_json::Value affiliates_program_set(affiliates_program_set_request, idempotency_key)
 Start, change or pause the affiliate programme. Past sales keep the rate they earned at.
 
 ### Parameters
@@ -101,6 +102,7 @@ Start, change or pause the affiliate programme. Past sales keep the rate they ea
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **affiliates_program_set_request** | [**AffiliatesProgramSetRequest**](AffiliatesProgramSetRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -120,7 +122,7 @@ Name | Type | Description  | Required | Notes
 
 ## affiliates_update
 
-> serde_json::Value affiliates_update(affiliate_id, affiliates_update_request)
+> serde_json::Value affiliates_update(affiliate_id, affiliates_update_request, idempotency_key)
 Approve, reject or suspend an affiliate.
 
 ### Parameters
@@ -130,6 +132,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **affiliate_id** | **String** |  | [required] |
 **affiliates_update_request** | [**AffiliatesUpdateRequest**](AffiliatesUpdateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

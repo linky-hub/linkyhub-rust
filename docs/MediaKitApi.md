@@ -37,12 +37,15 @@ This endpoint does not need any parameter.
 
 ## media_kit_rotate_link
 
-> serde_json::Value media_kit_rotate_link()
+> serde_json::Value media_kit_rotate_link(idempotency_key)
 Give the media kit a new private link. Links already sent stop working.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -62,7 +65,7 @@ This endpoint does not need any parameter.
 
 ## media_kit_update
 
-> serde_json::Value media_kit_update(media_kit_update_request)
+> serde_json::Value media_kit_update(media_kit_update_request, idempotency_key)
 Replace the media kit’s copy and switches. Publishing it needs a paid plan.
 
 ### Parameters
@@ -71,6 +74,7 @@ Replace the media kit’s copy and switches. Publishing it needs a paid plan.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **media_kit_update_request** | [**MediaKitUpdateRequest**](MediaKitUpdateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

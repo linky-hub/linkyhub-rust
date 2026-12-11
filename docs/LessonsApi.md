@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 ## lessons_create
 
-> serde_json::Value lessons_create(product_id, lessons_create_request)
+> serde_json::Value lessons_create(product_id, lessons_create_request, idempotency_key)
 Add a lesson at the end. A digital download becomes a course.
 
 ### Parameters
@@ -24,6 +24,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **product_id** | **String** |  | [required] |
 **lessons_create_request** | [**LessonsCreateRequest**](LessonsCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -43,7 +44,7 @@ Name | Type | Description  | Required | Notes
 
 ## lessons_delete
 
-> serde_json::Value lessons_delete(lesson_id)
+> serde_json::Value lessons_delete(lesson_id, idempotency_key)
 Delete a lesson.
 
 ### Parameters
@@ -52,6 +53,7 @@ Delete a lesson.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **lesson_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -99,7 +101,7 @@ Name | Type | Description  | Required | Notes
 
 ## lessons_move
 
-> serde_json::Value lessons_move(lesson_id, lessons_move_request)
+> serde_json::Value lessons_move(lesson_id, lessons_move_request, idempotency_key)
 Move a lesson between two others of the same course (null for either end).
 
 ### Parameters
@@ -109,6 +111,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **lesson_id** | **String** |  | [required] |
 **lessons_move_request** | [**LessonsMoveRequest**](LessonsMoveRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -128,7 +131,7 @@ Name | Type | Description  | Required | Notes
 
 ## lessons_update
 
-> serde_json::Value lessons_update(lesson_id, lessons_update_request)
+> serde_json::Value lessons_update(lesson_id, lessons_update_request, idempotency_key)
 Change a lesson. Only the fields sent change; null clears body or video.
 
 ### Parameters
@@ -138,6 +141,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **lesson_id** | **String** |  | [required] |
 **lessons_update_request** | [**LessonsUpdateRequest**](LessonsUpdateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

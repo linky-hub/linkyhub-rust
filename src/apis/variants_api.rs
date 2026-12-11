@@ -48,16 +48,20 @@ pub enum VariantsUpdateError {
 }
 
 
-pub async fn variants_create(configuration: &configuration::Configuration, product_id: &str, products_create_request_variants_inner: models::ProductsCreateRequestVariantsInner) -> Result<serde_json::Value, Error<VariantsCreateError>> {
+pub async fn variants_create(configuration: &configuration::Configuration, product_id: &str, products_create_request_variants_inner: models::ProductsCreateRequestVariantsInner, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<VariantsCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_product_id = product_id;
     let p_body_products_create_request_variants_inner = products_create_request_variants_inner;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/products/{productId}/variants", configuration.base_path, productId=crate::apis::urlencode(p_path_product_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -92,15 +96,19 @@ pub async fn variants_create(configuration: &configuration::Configuration, produ
     }
 }
 
-pub async fn variants_delete(configuration: &configuration::Configuration, variant_id: &str) -> Result<serde_json::Value, Error<VariantsDeleteError>> {
+pub async fn variants_delete(configuration: &configuration::Configuration, variant_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<VariantsDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_variant_id = variant_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/variants/{variantId}", configuration.base_path, variantId=crate::apis::urlencode(p_path_variant_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -134,16 +142,20 @@ pub async fn variants_delete(configuration: &configuration::Configuration, varia
     }
 }
 
-pub async fn variants_inventory(configuration: &configuration::Configuration, variant_id: &str, inventory_set_request: models::InventorySetRequest) -> Result<serde_json::Value, Error<VariantsInventoryError>> {
+pub async fn variants_inventory(configuration: &configuration::Configuration, variant_id: &str, inventory_set_request: models::InventorySetRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<VariantsInventoryError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_variant_id = variant_id;
     let p_body_inventory_set_request = inventory_set_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/variants/{variantId}/inventory", configuration.base_path, variantId=crate::apis::urlencode(p_path_variant_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -178,16 +190,20 @@ pub async fn variants_inventory(configuration: &configuration::Configuration, va
     }
 }
 
-pub async fn variants_update(configuration: &configuration::Configuration, variant_id: &str, variants_update_request: models::VariantsUpdateRequest) -> Result<serde_json::Value, Error<VariantsUpdateError>> {
+pub async fn variants_update(configuration: &configuration::Configuration, variant_id: &str, variants_update_request: models::VariantsUpdateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<VariantsUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_variant_id = variant_id;
     let p_body_variants_update_request = variants_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/variants/{variantId}", configuration.base_path, variantId=crate::apis::urlencode(p_path_variant_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

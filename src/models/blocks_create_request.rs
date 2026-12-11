@@ -21,6 +21,14 @@ pub struct BlocksCreateRequest {
     /// Checked against the block type’s schema.
     #[serde(rename = "settings", skip_serializing_if = "Option::is_none")]
     pub settings: Option<serde_json::Value>,
+    #[serde(rename = "style", skip_serializing_if = "Option::is_none")]
+    pub style: Option<Box<models::BlocksCreateRequestStyle>>,
+    /// Validate only: returns the settings as they would be saved, and creates nothing.
+    #[serde(rename = "dryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    /// Allow a block whose required content (e.g. SOCIAL items, GALLERY images) is empty. Off by default: such blocks render nothing.
+    #[serde(rename = "allowEmpty", skip_serializing_if = "Option::is_none")]
+    pub allow_empty: Option<bool>,
 }
 
 impl BlocksCreateRequest {
@@ -29,6 +37,9 @@ impl BlocksCreateRequest {
             r#type,
             after_block_id: None,
             settings: None,
+            style: None,
+            dry_run: None,
+            allow_empty: None,
         }
     }
 }

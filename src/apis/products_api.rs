@@ -127,15 +127,19 @@ pub async fn products_create(configuration: &configuration::Configuration, produ
     }
 }
 
-pub async fn products_delete(configuration: &configuration::Configuration, product_id: &str) -> Result<serde_json::Value, Error<ProductsDeleteError>> {
+pub async fn products_delete(configuration: &configuration::Configuration, product_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ProductsDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_product_id = product_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/products/{productId}", configuration.base_path, productId=crate::apis::urlencode(p_path_product_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -169,16 +173,20 @@ pub async fn products_delete(configuration: &configuration::Configuration, produ
     }
 }
 
-pub async fn products_files_add(configuration: &configuration::Configuration, product_id: &str, file: &str) -> Result<serde_json::Value, Error<ProductsFilesAddError>> {
+pub async fn products_files_add(configuration: &configuration::Configuration, product_id: &str, file: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ProductsFilesAddError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_product_id = product_id;
     let p_form_file = file;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/products/{productId}/files", configuration.base_path, productId=crate::apis::urlencode(p_path_product_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -215,16 +223,20 @@ pub async fn products_files_add(configuration: &configuration::Configuration, pr
     }
 }
 
-pub async fn products_files_delete(configuration: &configuration::Configuration, product_id: &str, asset_id: &str) -> Result<serde_json::Value, Error<ProductsFilesDeleteError>> {
+pub async fn products_files_delete(configuration: &configuration::Configuration, product_id: &str, asset_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ProductsFilesDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_product_id = product_id;
     let p_path_asset_id = asset_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/products/{productId}/files/{assetId}", configuration.base_path, productId=crate::apis::urlencode(p_path_product_id), assetId=crate::apis::urlencode(p_path_asset_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -357,15 +369,19 @@ pub async fn products_list(configuration: &configuration::Configuration, limit: 
     }
 }
 
-pub async fn products_make_course(configuration: &configuration::Configuration, product_id: &str) -> Result<serde_json::Value, Error<ProductsMakeCourseError>> {
+pub async fn products_make_course(configuration: &configuration::Configuration, product_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ProductsMakeCourseError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_product_id = product_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/products/{productId}/course", configuration.base_path, productId=crate::apis::urlencode(p_path_product_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -399,16 +415,20 @@ pub async fn products_make_course(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn products_update(configuration: &configuration::Configuration, product_id: &str, products_update_request: models::ProductsUpdateRequest) -> Result<models::ProductsList200ResponseDataInner, Error<ProductsUpdateError>> {
+pub async fn products_update(configuration: &configuration::Configuration, product_id: &str, products_update_request: models::ProductsUpdateRequest, idempotency_key: Option<&str>) -> Result<models::ProductsList200ResponseDataInner, Error<ProductsUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_product_id = product_id;
     let p_body_products_update_request = products_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/products/{productId}", configuration.base_path, productId=crate::apis::urlencode(p_path_product_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

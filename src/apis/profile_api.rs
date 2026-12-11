@@ -80,13 +80,18 @@ pub enum ProfileUsernameUpdateError {
 }
 
 
-pub async fn profile_avatar_delete(configuration: &configuration::Configuration, ) -> Result<serde_json::Value, Error<ProfileAvatarDeleteError>> {
+pub async fn profile_avatar_delete(configuration: &configuration::Configuration, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ProfileAvatarDeleteError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/me/avatar", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -120,15 +125,19 @@ pub async fn profile_avatar_delete(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn profile_avatar_upload(configuration: &configuration::Configuration, file: &str) -> Result<serde_json::Value, Error<ProfileAvatarUploadError>> {
+pub async fn profile_avatar_upload(configuration: &configuration::Configuration, file: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ProfileAvatarUploadError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_form_file = file;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/me/avatar", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -245,15 +254,19 @@ pub async fn profile_settings_get(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn profile_settings_update(configuration: &configuration::Configuration, profile_settings_update_request: models::ProfileSettingsUpdateRequest) -> Result<serde_json::Value, Error<ProfileSettingsUpdateError>> {
+pub async fn profile_settings_update(configuration: &configuration::Configuration, profile_settings_update_request: models::ProfileSettingsUpdateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ProfileSettingsUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_profile_settings_update_request = profile_settings_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/me/settings", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -288,15 +301,19 @@ pub async fn profile_settings_update(configuration: &configuration::Configuratio
     }
 }
 
-pub async fn profile_update(configuration: &configuration::Configuration, profile_update_request: models::ProfileUpdateRequest) -> Result<serde_json::Value, Error<ProfileUpdateError>> {
+pub async fn profile_update(configuration: &configuration::Configuration, profile_update_request: models::ProfileUpdateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ProfileUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_profile_update_request = profile_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/me", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -374,15 +391,19 @@ pub async fn profile_username_check(configuration: &configuration::Configuration
     }
 }
 
-pub async fn profile_username_update(configuration: &configuration::Configuration, profile_username_update_request: models::ProfileUsernameUpdateRequest) -> Result<serde_json::Value, Error<ProfileUsernameUpdateError>> {
+pub async fn profile_username_update(configuration: &configuration::Configuration, profile_username_update_request: models::ProfileUsernameUpdateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ProfileUsernameUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_profile_username_update_request = profile_username_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/me/username", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

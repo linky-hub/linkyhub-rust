@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 ## deals_create
 
-> serde_json::Value deals_create(deals_create_request)
+> serde_json::Value deals_create(deals_create_request, idempotency_key)
 Start tracking a brand deal.
 
 ### Parameters
@@ -26,6 +26,7 @@ Start tracking a brand deal.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **deals_create_request** | [**DealsCreateRequest**](DealsCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -45,7 +46,7 @@ Name | Type | Description  | Required | Notes
 
 ## deals_delete
 
-> serde_json::Value deals_delete(deal_id)
+> serde_json::Value deals_delete(deal_id, idempotency_key)
 Delete a deal. An invoice raised from it stays.
 
 ### Parameters
@@ -54,6 +55,7 @@ Delete a deal. An invoice raised from it stays.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **deal_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -101,7 +103,7 @@ Name | Type | Description  | Required | Notes
 
 ## deals_invoice
 
-> serde_json::Value deals_invoice(deal_id)
+> serde_json::Value deals_invoice(deal_id, idempotency_key)
 Raise a draft invoice from a deal’s brand, contact, value and deliverables. Once per deal.
 
 ### Parameters
@@ -110,6 +112,7 @@ Raise a draft invoice from a deal’s brand, contact, value and deliverables. On
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **deal_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -154,7 +157,7 @@ This endpoint does not need any parameter.
 
 ## deals_notes_create
 
-> serde_json::Value deals_notes_create(deal_id, deals_notes_create_request)
+> serde_json::Value deals_notes_create(deal_id, deals_notes_create_request, idempotency_key)
 Add a note to a deal.
 
 ### Parameters
@@ -164,6 +167,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **deal_id** | **String** |  | [required] |
 **deals_notes_create_request** | [**DealsNotesCreateRequest**](DealsNotesCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -183,7 +187,7 @@ Name | Type | Description  | Required | Notes
 
 ## deals_replace
 
-> serde_json::Value deals_replace(deal_id, deals_replace_request)
+> serde_json::Value deals_replace(deal_id, deals_replace_request, idempotency_key)
 Rewrite a deal’s details. Omitted optional fields are cleared; stage is kept unless sent.
 
 ### Parameters
@@ -193,6 +197,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **deal_id** | **String** |  | [required] |
 **deals_replace_request** | [**DealsReplaceRequest**](DealsReplaceRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -212,7 +217,7 @@ Name | Type | Description  | Required | Notes
 
 ## deals_update
 
-> serde_json::Value deals_update(deal_id, deals_update_request)
+> serde_json::Value deals_update(deal_id, deals_update_request, idempotency_key)
 Move a deal to another stage.
 
 ### Parameters
@@ -222,6 +227,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **deal_id** | **String** |  | [required] |
 **deals_update_request** | [**DealsUpdateRequest**](DealsUpdateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

@@ -80,15 +80,19 @@ pub enum TextsSubscribersOptOutError {
 }
 
 
-pub async fn texts_create(configuration: &configuration::Configuration, texts_create_request: models::TextsCreateRequest) -> Result<serde_json::Value, Error<TextsCreateError>> {
+pub async fn texts_create(configuration: &configuration::Configuration, texts_create_request: models::TextsCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TextsCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_texts_create_request = texts_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/texts", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -123,15 +127,19 @@ pub async fn texts_create(configuration: &configuration::Configuration, texts_cr
     }
 }
 
-pub async fn texts_delete(configuration: &configuration::Configuration, text_id: &str) -> Result<serde_json::Value, Error<TextsDeleteError>> {
+pub async fn texts_delete(configuration: &configuration::Configuration, text_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TextsDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_text_id = text_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/texts/{textId}", configuration.base_path, textId=crate::apis::urlencode(p_path_text_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -205,15 +213,19 @@ pub async fn texts_list(configuration: &configuration::Configuration, ) -> Resul
     }
 }
 
-pub async fn texts_measure(configuration: &configuration::Configuration, texts_measure_request: models::TextsMeasureRequest) -> Result<serde_json::Value, Error<TextsMeasureError>> {
+pub async fn texts_measure(configuration: &configuration::Configuration, texts_measure_request: models::TextsMeasureRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TextsMeasureError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_texts_measure_request = texts_measure_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/texts/measure", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -248,15 +260,19 @@ pub async fn texts_measure(configuration: &configuration::Configuration, texts_m
     }
 }
 
-pub async fn texts_send(configuration: &configuration::Configuration, text_id: &str) -> Result<serde_json::Value, Error<TextsSendError>> {
+pub async fn texts_send(configuration: &configuration::Configuration, text_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TextsSendError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_text_id = text_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/texts/{textId}/send", configuration.base_path, textId=crate::apis::urlencode(p_path_text_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -290,15 +306,19 @@ pub async fn texts_send(configuration: &configuration::Configuration, text_id: &
     }
 }
 
-pub async fn texts_subscribers_create(configuration: &configuration::Configuration, texts_subscribers_create_request: models::TextsSubscribersCreateRequest) -> Result<serde_json::Value, Error<TextsSubscribersCreateError>> {
+pub async fn texts_subscribers_create(configuration: &configuration::Configuration, texts_subscribers_create_request: models::TextsSubscribersCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TextsSubscribersCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_texts_subscribers_create_request = texts_subscribers_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/texts/subscribers", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -373,15 +393,19 @@ pub async fn texts_subscribers_list(configuration: &configuration::Configuration
     }
 }
 
-pub async fn texts_subscribers_opt_out(configuration: &configuration::Configuration, texts_subscribers_opt_out_request: models::TextsSubscribersOptOutRequest) -> Result<serde_json::Value, Error<TextsSubscribersOptOutError>> {
+pub async fn texts_subscribers_opt_out(configuration: &configuration::Configuration, texts_subscribers_opt_out_request: models::TextsSubscribersOptOutRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TextsSubscribersOptOutError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_texts_subscribers_opt_out_request = texts_subscribers_opt_out_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/texts/subscribers/opt-out", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

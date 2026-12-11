@@ -50,7 +50,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_branding_update
 
-> serde_json::Value teams_branding_update(team_id, teams_branding_update_request)
+> serde_json::Value teams_branding_update(team_id, teams_branding_update_request, idempotency_key)
 Set the logo and colours. Colours replace the whole set; anything but #rgb or #rrggbb is dropped.
 
 ### Parameters
@@ -60,6 +60,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **team_id** | **String** |  | [required] |
 **teams_branding_update_request** | [**TeamsBrandingUpdateRequest**](TeamsBrandingUpdateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -79,7 +80,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_create
 
-> serde_json::Value teams_create(teams_create_request)
+> serde_json::Value teams_create(teams_create_request, idempotency_key)
 Create a team, owned by the creator (Business).
 
 ### Parameters
@@ -88,6 +89,7 @@ Create a team, owned by the creator (Business).
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **teams_create_request** | [**TeamsCreateRequest**](TeamsCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -107,7 +109,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_delete
 
-> serde_json::Value teams_delete(team_id)
+> serde_json::Value teams_delete(team_id, idempotency_key)
 Delete a team. Its profiles survive, detached from it.
 
 ### Parameters
@@ -116,6 +118,7 @@ Delete a team. Its profiles survive, detached from it.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **team_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -163,7 +166,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_invites_create
 
-> serde_json::Value teams_invites_create(team_id, teams_invites_create_request)
+> serde_json::Value teams_invites_create(team_id, teams_invites_create_request, idempotency_key)
 Invite someone to a team.
 
 ### Parameters
@@ -173,6 +176,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **team_id** | **String** |  | [required] |
 **teams_invites_create_request** | [**TeamsInvitesCreateRequest**](TeamsInvitesCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -192,7 +196,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_invites_delete
 
-> serde_json::Value teams_invites_delete(team_id, invite_id)
+> serde_json::Value teams_invites_delete(team_id, invite_id, idempotency_key)
 Withdraw a pending invite.
 
 ### Parameters
@@ -202,6 +206,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **team_id** | **String** |  | [required] |
 **invite_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -246,7 +251,7 @@ This endpoint does not need any parameter.
 
 ## teams_members_delete
 
-> serde_json::Value teams_members_delete(team_id, member_user_id)
+> serde_json::Value teams_members_delete(team_id, member_user_id, idempotency_key)
 Remove a member from a team.
 
 ### Parameters
@@ -256,6 +261,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **team_id** | **String** |  | [required] |
 **member_user_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -275,7 +281,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_members_update
 
-> serde_json::Value teams_members_update(team_id, member_user_id, teams_members_update_request)
+> serde_json::Value teams_members_update(team_id, member_user_id, teams_members_update_request, idempotency_key)
 Change a member’s role.
 
 ### Parameters
@@ -286,6 +292,7 @@ Name | Type | Description  | Required | Notes
 **team_id** | **String** |  | [required] |
 **member_user_id** | **String** |  | [required] |
 **teams_members_update_request** | [**TeamsMembersUpdateRequest**](TeamsMembersUpdateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -305,7 +312,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_profiles_create
 
-> serde_json::Value teams_profiles_create(team_id, teams_profiles_create_request)
+> serde_json::Value teams_profiles_create(team_id, teams_profiles_create_request, idempotency_key)
 Add a profile to a team, under a new username, as a draft page.
 
 ### Parameters
@@ -315,6 +322,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **team_id** | **String** |  | [required] |
 **teams_profiles_create_request** | [**TeamsProfilesCreateRequest**](TeamsProfilesCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -362,7 +370,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_update
 
-> serde_json::Value teams_update(team_id, teams_create_request)
+> serde_json::Value teams_update(team_id, teams_create_request, idempotency_key)
 Rename a team.
 
 ### Parameters
@@ -372,6 +380,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **team_id** | **String** |  | [required] |
 **teams_create_request** | [**TeamsCreateRequest**](TeamsCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

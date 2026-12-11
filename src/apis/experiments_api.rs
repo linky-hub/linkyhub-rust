@@ -72,15 +72,19 @@ pub enum ExperimentsUpdateVariantError {
 }
 
 
-pub async fn experiments_create(configuration: &configuration::Configuration, experiments_create_request: models::ExperimentsCreateRequest) -> Result<serde_json::Value, Error<ExperimentsCreateError>> {
+pub async fn experiments_create(configuration: &configuration::Configuration, experiments_create_request: models::ExperimentsCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ExperimentsCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_experiments_create_request = experiments_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/experiments", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -115,15 +119,19 @@ pub async fn experiments_create(configuration: &configuration::Configuration, ex
     }
 }
 
-pub async fn experiments_delete(configuration: &configuration::Configuration, experiment_id: &str) -> Result<serde_json::Value, Error<ExperimentsDeleteError>> {
+pub async fn experiments_delete(configuration: &configuration::Configuration, experiment_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ExperimentsDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_experiment_id = experiment_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/experiments/{experimentId}", configuration.base_path, experimentId=crate::apis::urlencode(p_path_experiment_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -197,16 +205,20 @@ pub async fn experiments_list(configuration: &configuration::Configuration, ) ->
     }
 }
 
-pub async fn experiments_promote(configuration: &configuration::Configuration, experiment_id: &str, experiments_promote_request: models::ExperimentsPromoteRequest) -> Result<serde_json::Value, Error<ExperimentsPromoteError>> {
+pub async fn experiments_promote(configuration: &configuration::Configuration, experiment_id: &str, experiments_promote_request: models::ExperimentsPromoteRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ExperimentsPromoteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_experiment_id = experiment_id;
     let p_body_experiments_promote_request = experiments_promote_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/experiments/{experimentId}/promote", configuration.base_path, experimentId=crate::apis::urlencode(p_path_experiment_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -241,15 +253,19 @@ pub async fn experiments_promote(configuration: &configuration::Configuration, e
     }
 }
 
-pub async fn experiments_start(configuration: &configuration::Configuration, experiment_id: &str) -> Result<serde_json::Value, Error<ExperimentsStartError>> {
+pub async fn experiments_start(configuration: &configuration::Configuration, experiment_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ExperimentsStartError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_experiment_id = experiment_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/experiments/{experimentId}/start", configuration.base_path, experimentId=crate::apis::urlencode(p_path_experiment_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -283,15 +299,19 @@ pub async fn experiments_start(configuration: &configuration::Configuration, exp
     }
 }
 
-pub async fn experiments_stop(configuration: &configuration::Configuration, experiment_id: &str) -> Result<serde_json::Value, Error<ExperimentsStopError>> {
+pub async fn experiments_stop(configuration: &configuration::Configuration, experiment_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ExperimentsStopError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_experiment_id = experiment_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/experiments/{experimentId}/stop", configuration.base_path, experimentId=crate::apis::urlencode(p_path_experiment_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -325,16 +345,20 @@ pub async fn experiments_stop(configuration: &configuration::Configuration, expe
     }
 }
 
-pub async fn experiments_update_variant(configuration: &configuration::Configuration, variant_id: &str, experiments_update_variant_request: models::ExperimentsUpdateVariantRequest) -> Result<serde_json::Value, Error<ExperimentsUpdateVariantError>> {
+pub async fn experiments_update_variant(configuration: &configuration::Configuration, variant_id: &str, experiments_update_variant_request: models::ExperimentsUpdateVariantRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ExperimentsUpdateVariantError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_variant_id = variant_id;
     let p_body_experiments_update_variant_request = experiments_update_variant_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/experiments/variants/{variantId}", configuration.base_path, variantId=crate::apis::urlencode(p_path_variant_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

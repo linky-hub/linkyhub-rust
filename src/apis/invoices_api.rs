@@ -72,15 +72,19 @@ pub enum InvoicesUpdateError {
 }
 
 
-pub async fn invoices_create(configuration: &configuration::Configuration, invoices_create_request: models::InvoicesCreateRequest) -> Result<serde_json::Value, Error<InvoicesCreateError>> {
+pub async fn invoices_create(configuration: &configuration::Configuration, invoices_create_request: models::InvoicesCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<InvoicesCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_invoices_create_request = invoices_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/invoices", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -115,15 +119,19 @@ pub async fn invoices_create(configuration: &configuration::Configuration, invoi
     }
 }
 
-pub async fn invoices_delete(configuration: &configuration::Configuration, invoice_id: &str) -> Result<serde_json::Value, Error<InvoicesDeleteError>> {
+pub async fn invoices_delete(configuration: &configuration::Configuration, invoice_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<InvoicesDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_invoice_id = invoice_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/invoices/{invoiceId}", configuration.base_path, invoiceId=crate::apis::urlencode(p_path_invoice_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -239,16 +247,20 @@ pub async fn invoices_list(configuration: &configuration::Configuration, ) -> Re
     }
 }
 
-pub async fn invoices_replace(configuration: &configuration::Configuration, invoice_id: &str, invoices_replace_request: models::InvoicesReplaceRequest) -> Result<serde_json::Value, Error<InvoicesReplaceError>> {
+pub async fn invoices_replace(configuration: &configuration::Configuration, invoice_id: &str, invoices_replace_request: models::InvoicesReplaceRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<InvoicesReplaceError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_invoice_id = invoice_id;
     let p_body_invoices_replace_request = invoices_replace_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/invoices/{invoiceId}", configuration.base_path, invoiceId=crate::apis::urlencode(p_path_invoice_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -283,15 +295,19 @@ pub async fn invoices_replace(configuration: &configuration::Configuration, invo
     }
 }
 
-pub async fn invoices_send(configuration: &configuration::Configuration, invoice_id: &str) -> Result<serde_json::Value, Error<InvoicesSendError>> {
+pub async fn invoices_send(configuration: &configuration::Configuration, invoice_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<InvoicesSendError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_invoice_id = invoice_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/invoices/{invoiceId}/send", configuration.base_path, invoiceId=crate::apis::urlencode(p_path_invoice_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -325,16 +341,20 @@ pub async fn invoices_send(configuration: &configuration::Configuration, invoice
     }
 }
 
-pub async fn invoices_update(configuration: &configuration::Configuration, invoice_id: &str, invoices_update_request: models::InvoicesUpdateRequest) -> Result<serde_json::Value, Error<InvoicesUpdateError>> {
+pub async fn invoices_update(configuration: &configuration::Configuration, invoice_id: &str, invoices_update_request: models::InvoicesUpdateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<InvoicesUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_invoice_id = invoice_id;
     let p_body_invoices_update_request = invoices_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/invoices/{invoiceId}", configuration.base_path, invoiceId=crate::apis::urlencode(p_path_invoice_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

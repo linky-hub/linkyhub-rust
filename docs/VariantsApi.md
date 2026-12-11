@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## variants_create
 
-> serde_json::Value variants_create(product_id, products_create_request_variants_inner)
+> serde_json::Value variants_create(product_id, products_create_request_variants_inner, idempotency_key)
 Add a size, colour or other option. Buyers must then pick one at checkout.
 
 ### Parameters
@@ -23,6 +23,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **product_id** | **String** |  | [required] |
 **products_create_request_variants_inner** | [**ProductsCreateRequestVariantsInner**](ProductsCreateRequestVariantsInner.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -42,7 +43,7 @@ Name | Type | Description  | Required | Notes
 
 ## variants_delete
 
-> serde_json::Value variants_delete(variant_id)
+> serde_json::Value variants_delete(variant_id, idempotency_key)
 Delete a variant. Past orders keep their amounts.
 
 ### Parameters
@@ -51,6 +52,7 @@ Delete a variant. Past orders keep their amounts.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **variant_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -70,7 +72,7 @@ Name | Type | Description  | Required | Notes
 
 ## variants_inventory
 
-> serde_json::Value variants_inventory(variant_id, inventory_set_request)
+> serde_json::Value variants_inventory(variant_id, inventory_set_request, idempotency_key)
 Set one variant’s stock; null means untracked.
 
 ### Parameters
@@ -80,6 +82,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **variant_id** | **String** |  | [required] |
 **inventory_set_request** | [**InventorySetRequest**](InventorySetRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -99,7 +102,7 @@ Name | Type | Description  | Required | Notes
 
 ## variants_update
 
-> serde_json::Value variants_update(variant_id, variants_update_request)
+> serde_json::Value variants_update(variant_id, variants_update_request, idempotency_key)
 Change a variant’s name, SKU, price, stock, order or availability.
 
 ### Parameters
@@ -109,6 +112,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **variant_id** | **String** |  | [required] |
 **variants_update_request** | [**VariantsUpdateRequest**](VariantsUpdateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

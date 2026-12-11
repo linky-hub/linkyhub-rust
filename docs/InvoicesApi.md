@@ -16,7 +16,7 @@ Method | HTTP request | Description
 
 ## invoices_create
 
-> serde_json::Value invoices_create(invoices_create_request)
+> serde_json::Value invoices_create(invoices_create_request, idempotency_key)
 Create a one-line draft invoice.
 
 ### Parameters
@@ -25,6 +25,7 @@ Create a one-line draft invoice.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **invoices_create_request** | [**InvoicesCreateRequest**](InvoicesCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -44,7 +45,7 @@ Name | Type | Description  | Required | Notes
 
 ## invoices_delete
 
-> serde_json::Value invoices_delete(invoice_id)
+> serde_json::Value invoices_delete(invoice_id, idempotency_key)
 Delete a draft invoice. Anything sent is voided instead, so numbering stays continuous.
 
 ### Parameters
@@ -53,6 +54,7 @@ Delete a draft invoice. Anything sent is voided instead, so numbering stays cont
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **invoice_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -125,7 +127,7 @@ This endpoint does not need any parameter.
 
 ## invoices_replace
 
-> serde_json::Value invoices_replace(invoice_id, invoices_replace_request)
+> serde_json::Value invoices_replace(invoice_id, invoices_replace_request, idempotency_key)
 Rewrite a draft or sent invoice: client, lines, tax, notes, due date. Paid and void ones are fixed.
 
 ### Parameters
@@ -135,6 +137,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **invoice_id** | **String** |  | [required] |
 **invoices_replace_request** | [**InvoicesReplaceRequest**](InvoicesReplaceRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -154,7 +157,7 @@ Name | Type | Description  | Required | Notes
 
 ## invoices_send
 
-> serde_json::Value invoices_send(invoice_id)
+> serde_json::Value invoices_send(invoice_id, idempotency_key)
 Mark an invoice sent and email the client its link.
 
 ### Parameters
@@ -163,6 +166,7 @@ Mark an invoice sent and email the client its link.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **invoice_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -182,7 +186,7 @@ Name | Type | Description  | Required | Notes
 
 ## invoices_update
 
-> serde_json::Value invoices_update(invoice_id, invoices_update_request)
+> serde_json::Value invoices_update(invoice_id, invoices_update_request, idempotency_key)
 Mark an invoice paid or void.
 
 ### Parameters
@@ -192,6 +196,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **invoice_id** | **String** |  | [required] |
 **invoices_update_request** | [**InvoicesUpdateRequest**](InvoicesUpdateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

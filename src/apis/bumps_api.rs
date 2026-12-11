@@ -48,15 +48,19 @@ pub enum BumpsUpdateError {
 }
 
 
-pub async fn bumps_create(configuration: &configuration::Configuration, bumps_create_request: models::BumpsCreateRequest) -> Result<serde_json::Value, Error<BumpsCreateError>> {
+pub async fn bumps_create(configuration: &configuration::Configuration, bumps_create_request: models::BumpsCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BumpsCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_bumps_create_request = bumps_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/bumps", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -91,15 +95,19 @@ pub async fn bumps_create(configuration: &configuration::Configuration, bumps_cr
     }
 }
 
-pub async fn bumps_delete(configuration: &configuration::Configuration, bump_id: &str) -> Result<serde_json::Value, Error<BumpsDeleteError>> {
+pub async fn bumps_delete(configuration: &configuration::Configuration, bump_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BumpsDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_bump_id = bump_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/bumps/{bumpId}", configuration.base_path, bumpId=crate::apis::urlencode(p_path_bump_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -173,16 +181,20 @@ pub async fn bumps_list(configuration: &configuration::Configuration, ) -> Resul
     }
 }
 
-pub async fn bumps_update(configuration: &configuration::Configuration, bump_id: &str, discounts_update_request: models::DiscountsUpdateRequest) -> Result<serde_json::Value, Error<BumpsUpdateError>> {
+pub async fn bumps_update(configuration: &configuration::Configuration, bump_id: &str, discounts_update_request: models::DiscountsUpdateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BumpsUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_bump_id = bump_id;
     let p_body_discounts_update_request = discounts_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/bumps/{bumpId}", configuration.base_path, bumpId=crate::apis::urlencode(p_path_bump_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

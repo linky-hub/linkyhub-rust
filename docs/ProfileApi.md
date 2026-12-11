@@ -17,12 +17,15 @@ Method | HTTP request | Description
 
 ## profile_avatar_delete
 
-> serde_json::Value profile_avatar_delete()
+> serde_json::Value profile_avatar_delete(idempotency_key)
 Remove the avatar.
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -42,7 +45,7 @@ This endpoint does not need any parameter.
 
 ## profile_avatar_upload
 
-> serde_json::Value profile_avatar_upload(file)
+> serde_json::Value profile_avatar_upload(file, idempotency_key)
 Replace the avatar (multipart, part \"file\").
 
 ### Parameters
@@ -51,6 +54,7 @@ Replace the avatar (multipart, part \"file\").
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **file** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -120,7 +124,7 @@ This endpoint does not need any parameter.
 
 ## profile_settings_update
 
-> serde_json::Value profile_settings_update(profile_settings_update_request)
+> serde_json::Value profile_settings_update(profile_settings_update_request, idempotency_key)
 Change the timezone or language. Name, bio and social links are PATCH /me.
 
 ### Parameters
@@ -129,6 +133,7 @@ Change the timezone or language. Name, bio and social links are PATCH /me.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **profile_settings_update_request** | [**ProfileSettingsUpdateRequest**](ProfileSettingsUpdateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -148,7 +153,7 @@ Name | Type | Description  | Required | Notes
 
 ## profile_update
 
-> serde_json::Value profile_update(profile_update_request)
+> serde_json::Value profile_update(profile_update_request, idempotency_key)
 Change the display name, bio or social links. Social links replace the whole set.
 
 ### Parameters
@@ -157,6 +162,7 @@ Change the display name, bio or social links. Social links replace the whole set
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **profile_update_request** | [**ProfileUpdateRequest**](ProfileUpdateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -204,7 +210,7 @@ Name | Type | Description  | Required | Notes
 
 ## profile_username_update
 
-> serde_json::Value profile_username_update(profile_username_update_request)
+> serde_json::Value profile_username_update(profile_username_update_request, idempotency_key)
 Change the username. The page moves to the new address and old links to it stop working.
 
 ### Parameters
@@ -213,6 +219,7 @@ Change the username. The page moves to the new address and old links to it stop 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **profile_username_update_request** | [**ProfileUsernameUpdateRequest**](ProfileUsernameUpdateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

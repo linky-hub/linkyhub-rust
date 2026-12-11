@@ -80,15 +80,19 @@ pub enum DealsUpdateError {
 }
 
 
-pub async fn deals_create(configuration: &configuration::Configuration, deals_create_request: models::DealsCreateRequest) -> Result<serde_json::Value, Error<DealsCreateError>> {
+pub async fn deals_create(configuration: &configuration::Configuration, deals_create_request: models::DealsCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<DealsCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_deals_create_request = deals_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/deals", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -123,15 +127,19 @@ pub async fn deals_create(configuration: &configuration::Configuration, deals_cr
     }
 }
 
-pub async fn deals_delete(configuration: &configuration::Configuration, deal_id: &str) -> Result<serde_json::Value, Error<DealsDeleteError>> {
+pub async fn deals_delete(configuration: &configuration::Configuration, deal_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<DealsDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_deal_id = deal_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/deals/{dealId}", configuration.base_path, dealId=crate::apis::urlencode(p_path_deal_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -207,15 +215,19 @@ pub async fn deals_get(configuration: &configuration::Configuration, deal_id: &s
     }
 }
 
-pub async fn deals_invoice(configuration: &configuration::Configuration, deal_id: &str) -> Result<serde_json::Value, Error<DealsInvoiceError>> {
+pub async fn deals_invoice(configuration: &configuration::Configuration, deal_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<DealsInvoiceError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_deal_id = deal_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/deals/{dealId}/invoice", configuration.base_path, dealId=crate::apis::urlencode(p_path_deal_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -289,16 +301,20 @@ pub async fn deals_list(configuration: &configuration::Configuration, ) -> Resul
     }
 }
 
-pub async fn deals_notes_create(configuration: &configuration::Configuration, deal_id: &str, deals_notes_create_request: models::DealsNotesCreateRequest) -> Result<serde_json::Value, Error<DealsNotesCreateError>> {
+pub async fn deals_notes_create(configuration: &configuration::Configuration, deal_id: &str, deals_notes_create_request: models::DealsNotesCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<DealsNotesCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_deal_id = deal_id;
     let p_body_deals_notes_create_request = deals_notes_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/deals/{dealId}/notes", configuration.base_path, dealId=crate::apis::urlencode(p_path_deal_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -333,16 +349,20 @@ pub async fn deals_notes_create(configuration: &configuration::Configuration, de
     }
 }
 
-pub async fn deals_replace(configuration: &configuration::Configuration, deal_id: &str, deals_replace_request: models::DealsReplaceRequest) -> Result<serde_json::Value, Error<DealsReplaceError>> {
+pub async fn deals_replace(configuration: &configuration::Configuration, deal_id: &str, deals_replace_request: models::DealsReplaceRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<DealsReplaceError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_deal_id = deal_id;
     let p_body_deals_replace_request = deals_replace_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/deals/{dealId}", configuration.base_path, dealId=crate::apis::urlencode(p_path_deal_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -377,16 +397,20 @@ pub async fn deals_replace(configuration: &configuration::Configuration, deal_id
     }
 }
 
-pub async fn deals_update(configuration: &configuration::Configuration, deal_id: &str, deals_update_request: models::DealsUpdateRequest) -> Result<serde_json::Value, Error<DealsUpdateError>> {
+pub async fn deals_update(configuration: &configuration::Configuration, deal_id: &str, deals_update_request: models::DealsUpdateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<DealsUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_deal_id = deal_id;
     let p_body_deals_update_request = deals_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/deals/{dealId}", configuration.base_path, dealId=crate::apis::urlencode(p_path_deal_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

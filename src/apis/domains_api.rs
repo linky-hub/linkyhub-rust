@@ -48,15 +48,19 @@ pub enum DomainsVerifyError {
 }
 
 
-pub async fn domains_create(configuration: &configuration::Configuration, domains_create_request: models::DomainsCreateRequest) -> Result<serde_json::Value, Error<DomainsCreateError>> {
+pub async fn domains_create(configuration: &configuration::Configuration, domains_create_request: models::DomainsCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<DomainsCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_domains_create_request = domains_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/domains", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -91,15 +95,19 @@ pub async fn domains_create(configuration: &configuration::Configuration, domain
     }
 }
 
-pub async fn domains_delete(configuration: &configuration::Configuration, domain_id: &str) -> Result<serde_json::Value, Error<DomainsDeleteError>> {
+pub async fn domains_delete(configuration: &configuration::Configuration, domain_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<DomainsDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_domain_id = domain_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/domains/{domainId}", configuration.base_path, domainId=crate::apis::urlencode(p_path_domain_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -173,15 +181,19 @@ pub async fn domains_list(configuration: &configuration::Configuration, ) -> Res
     }
 }
 
-pub async fn domains_verify(configuration: &configuration::Configuration, domain_id: &str) -> Result<serde_json::Value, Error<DomainsVerifyError>> {
+pub async fn domains_verify(configuration: &configuration::Configuration, domain_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<DomainsVerifyError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_domain_id = domain_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/domains/{domainId}/verify", configuration.base_path, domainId=crate::apis::urlencode(p_path_domain_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

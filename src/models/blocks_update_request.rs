@@ -18,10 +18,18 @@ pub struct BlocksUpdateRequest {
     pub settings: Option<serde_json::Value>,
     #[serde(rename = "hidden", skip_serializing_if = "Option::is_none")]
     pub hidden: Option<bool>,
+    #[serde(rename = "style", skip_serializing_if = "Option::is_none")]
+    pub style: Option<Box<models::BlocksUpdateRequestStyle>>,
     #[serde(rename = "visibleFrom", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub visible_from: Option<Option<String>>,
     #[serde(rename = "visibleUntil", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub visible_until: Option<Option<String>>,
+    /// Validate the settings only; changes nothing.
+    #[serde(rename = "dryRun", skip_serializing_if = "Option::is_none")]
+    pub dry_run: Option<bool>,
+    /// Allow emptying the type’s required content (see blocks.create).
+    #[serde(rename = "allowEmpty", skip_serializing_if = "Option::is_none")]
+    pub allow_empty: Option<bool>,
 }
 
 impl BlocksUpdateRequest {
@@ -29,8 +37,11 @@ impl BlocksUpdateRequest {
         BlocksUpdateRequest {
             settings: None,
             hidden: None,
+            style: None,
             visible_from: None,
             visible_until: None,
+            dry_run: None,
+            allow_empty: None,
         }
     }
 }

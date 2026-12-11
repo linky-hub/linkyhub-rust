@@ -32,15 +32,19 @@ pub enum ImportPreviewError {
 }
 
 
-pub async fn import_apply(configuration: &configuration::Configuration, import_apply_request: models::ImportApplyRequest) -> Result<serde_json::Value, Error<ImportApplyError>> {
+pub async fn import_apply(configuration: &configuration::Configuration, import_apply_request: models::ImportApplyRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ImportApplyError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_import_apply_request = import_apply_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/import", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -75,15 +79,19 @@ pub async fn import_apply(configuration: &configuration::Configuration, import_a
     }
 }
 
-pub async fn import_preview(configuration: &configuration::Configuration, import_preview_request: models::ImportPreviewRequest) -> Result<serde_json::Value, Error<ImportPreviewError>> {
+pub async fn import_preview(configuration: &configuration::Configuration, import_preview_request: models::ImportPreviewRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<ImportPreviewError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_import_preview_request = import_preview_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/import/preview", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

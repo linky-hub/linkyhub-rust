@@ -32,15 +32,19 @@ pub enum AiOptimizeError {
 }
 
 
-pub async fn ai_bio(configuration: &configuration::Configuration, ai_bio_request: models::AiBioRequest) -> Result<serde_json::Value, Error<AiBioError>> {
+pub async fn ai_bio(configuration: &configuration::Configuration, ai_bio_request: models::AiBioRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<AiBioError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_ai_bio_request = ai_bio_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/ai/bio", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -75,13 +79,18 @@ pub async fn ai_bio(configuration: &configuration::Configuration, ai_bio_request
     }
 }
 
-pub async fn ai_optimize(configuration: &configuration::Configuration, ) -> Result<serde_json::Value, Error<AiOptimizeError>> {
+pub async fn ai_optimize(configuration: &configuration::Configuration, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<AiOptimizeError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/ai/optimize", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

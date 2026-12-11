@@ -128,15 +128,19 @@ pub async fn templates_submissions(configuration: &configuration::Configuration,
     }
 }
 
-pub async fn templates_submit(configuration: &configuration::Configuration, templates_submit_request: models::TemplatesSubmitRequest) -> Result<serde_json::Value, Error<TemplatesSubmitError>> {
+pub async fn templates_submit(configuration: &configuration::Configuration, templates_submit_request: models::TemplatesSubmitRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TemplatesSubmitError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_templates_submit_request = templates_submit_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/templates/submissions", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -171,15 +175,19 @@ pub async fn templates_submit(configuration: &configuration::Configuration, temp
     }
 }
 
-pub async fn templates_withdraw(configuration: &configuration::Configuration, template_id: &str) -> Result<serde_json::Value, Error<TemplatesWithdrawError>> {
+pub async fn templates_withdraw(configuration: &configuration::Configuration, template_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TemplatesWithdrawError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_template_id = template_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/templates/submissions/{templateId}", configuration.base_path, templateId=crate::apis::urlencode(p_path_template_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

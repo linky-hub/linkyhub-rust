@@ -72,15 +72,19 @@ pub enum BroadcastsUpdateError {
 }
 
 
-pub async fn broadcasts_cancel(configuration: &configuration::Configuration, broadcast_id: &str) -> Result<serde_json::Value, Error<BroadcastsCancelError>> {
+pub async fn broadcasts_cancel(configuration: &configuration::Configuration, broadcast_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BroadcastsCancelError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_broadcast_id = broadcast_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/broadcasts/{broadcastId}/cancel", configuration.base_path, broadcastId=crate::apis::urlencode(p_path_broadcast_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -114,15 +118,19 @@ pub async fn broadcasts_cancel(configuration: &configuration::Configuration, bro
     }
 }
 
-pub async fn broadcasts_create(configuration: &configuration::Configuration, broadcasts_create_request: models::BroadcastsCreateRequest) -> Result<serde_json::Value, Error<BroadcastsCreateError>> {
+pub async fn broadcasts_create(configuration: &configuration::Configuration, broadcasts_create_request: models::BroadcastsCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BroadcastsCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_broadcasts_create_request = broadcasts_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/broadcasts", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -239,16 +247,20 @@ pub async fn broadcasts_list(configuration: &configuration::Configuration, ) -> 
     }
 }
 
-pub async fn broadcasts_schedule(configuration: &configuration::Configuration, broadcast_id: &str, broadcasts_schedule_request: models::BroadcastsScheduleRequest) -> Result<serde_json::Value, Error<BroadcastsScheduleError>> {
+pub async fn broadcasts_schedule(configuration: &configuration::Configuration, broadcast_id: &str, broadcasts_schedule_request: models::BroadcastsScheduleRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BroadcastsScheduleError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_broadcast_id = broadcast_id;
     let p_body_broadcasts_schedule_request = broadcasts_schedule_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/broadcasts/{broadcastId}/schedule", configuration.base_path, broadcastId=crate::apis::urlencode(p_path_broadcast_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -283,15 +295,19 @@ pub async fn broadcasts_schedule(configuration: &configuration::Configuration, b
     }
 }
 
-pub async fn broadcasts_test(configuration: &configuration::Configuration, broadcast_id: &str) -> Result<serde_json::Value, Error<BroadcastsTestError>> {
+pub async fn broadcasts_test(configuration: &configuration::Configuration, broadcast_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BroadcastsTestError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_broadcast_id = broadcast_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/broadcasts/{broadcastId}/test", configuration.base_path, broadcastId=crate::apis::urlencode(p_path_broadcast_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -325,16 +341,20 @@ pub async fn broadcasts_test(configuration: &configuration::Configuration, broad
     }
 }
 
-pub async fn broadcasts_update(configuration: &configuration::Configuration, broadcast_id: &str, broadcasts_update_request: models::BroadcastsUpdateRequest) -> Result<serde_json::Value, Error<BroadcastsUpdateError>> {
+pub async fn broadcasts_update(configuration: &configuration::Configuration, broadcast_id: &str, broadcasts_update_request: models::BroadcastsUpdateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<BroadcastsUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_broadcast_id = broadcast_id;
     let p_body_broadcasts_update_request = broadcasts_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/broadcasts/{broadcastId}", configuration.base_path, broadcastId=crate::apis::urlencode(p_path_broadcast_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

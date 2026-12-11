@@ -48,15 +48,19 @@ pub enum SocialSyncError {
 }
 
 
-pub async fn social_connect(configuration: &configuration::Configuration, social_connect_request: models::SocialConnectRequest) -> Result<serde_json::Value, Error<SocialConnectError>> {
+pub async fn social_connect(configuration: &configuration::Configuration, social_connect_request: models::SocialConnectRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<SocialConnectError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_social_connect_request = social_connect_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/social/accounts", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -91,15 +95,19 @@ pub async fn social_connect(configuration: &configuration::Configuration, social
     }
 }
 
-pub async fn social_disconnect(configuration: &configuration::Configuration, account_id: &str) -> Result<serde_json::Value, Error<SocialDisconnectError>> {
+pub async fn social_disconnect(configuration: &configuration::Configuration, account_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<SocialDisconnectError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_account_id = account_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/social/accounts/{accountId}", configuration.base_path, accountId=crate::apis::urlencode(p_path_account_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -173,15 +181,19 @@ pub async fn social_list(configuration: &configuration::Configuration, ) -> Resu
     }
 }
 
-pub async fn social_sync(configuration: &configuration::Configuration, account_id: &str) -> Result<serde_json::Value, Error<SocialSyncError>> {
+pub async fn social_sync(configuration: &configuration::Configuration, account_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<SocialSyncError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_account_id = account_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/social/accounts/{accountId}/sync", configuration.base_path, accountId=crate::apis::urlencode(p_path_account_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

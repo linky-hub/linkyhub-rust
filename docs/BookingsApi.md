@@ -37,7 +37,7 @@ This endpoint does not need any parameter.
 
 ## bookings_availability_set
 
-> serde_json::Value bookings_availability_set(bookings_availability_set_request)
+> serde_json::Value bookings_availability_set(bookings_availability_set_request, idempotency_key)
 Replace the weekly availability. Minutes count from midnight in each rule’s time zone.
 
 ### Parameters
@@ -46,6 +46,7 @@ Replace the weekly availability. Minutes count from midnight in each rule’s ti
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **bookings_availability_set_request** | [**BookingsAvailabilitySetRequest**](BookingsAvailabilitySetRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

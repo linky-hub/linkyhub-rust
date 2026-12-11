@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**webhook_event_registration**](DefaultApi.md#webhook_event_registration) | **POST** /event.registration | Delivered by Atlas as `event.registration` to apps granted events:read.
 [**webhook_inventory_low**](DefaultApi.md#webhook_inventory_low) | **POST** /inventory.low | Delivered by Atlas as `inventory.low` to apps granted products:read.
+[**webhook_link_clicked**](DefaultApi.md#webhook_link_clicked) | **POST** /link.clicked | Delivered by Atlas as `link.clicked` to apps granted analytics:read.
 [**webhook_order_fulfilled**](DefaultApi.md#webhook_order_fulfilled) | **POST** /order.fulfilled | Delivered by Atlas as `order.fulfilled` to apps granted orders:read.
 [**webhook_order_paid**](DefaultApi.md#webhook_order_paid) | **POST** /order.paid | Delivered by Atlas as `order.paid` to apps granted orders:read.
 [**webhook_order_refunded**](DefaultApi.md#webhook_order_refunded) | **POST** /order.refunded | Delivered by Atlas as `order.refunded` to apps granted orders:read.
@@ -46,6 +47,34 @@ No authorization required
 
 > webhook_inventory_low(webhook_order_paid_request)
 Delivered by Atlas as `inventory.low` to apps granted products:read.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_order_paid_request** | Option<[**WebhookOrderPaidRequest**](WebhookOrderPaidRequest.md)> |  |  |
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## webhook_link_clicked
+
+> webhook_link_clicked(webhook_order_paid_request)
+Delivered by Atlas as `link.clicked` to apps granted analytics:read.
 
 ### Parameters
 

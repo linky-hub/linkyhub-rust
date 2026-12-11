@@ -96,15 +96,19 @@ pub async fn affiliates_list(configuration: &configuration::Configuration, ) -> 
     }
 }
 
-pub async fn affiliates_mark_paid(configuration: &configuration::Configuration, affiliate_id: &str) -> Result<serde_json::Value, Error<AffiliatesMarkPaidError>> {
+pub async fn affiliates_mark_paid(configuration: &configuration::Configuration, affiliate_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<AffiliatesMarkPaidError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_affiliate_id = affiliate_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/affiliates/{affiliateId}/mark-paid", configuration.base_path, affiliateId=crate::apis::urlencode(p_path_affiliate_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -178,15 +182,19 @@ pub async fn affiliates_program_get(configuration: &configuration::Configuration
     }
 }
 
-pub async fn affiliates_program_set(configuration: &configuration::Configuration, affiliates_program_set_request: models::AffiliatesProgramSetRequest) -> Result<serde_json::Value, Error<AffiliatesProgramSetError>> {
+pub async fn affiliates_program_set(configuration: &configuration::Configuration, affiliates_program_set_request: models::AffiliatesProgramSetRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<AffiliatesProgramSetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_affiliates_program_set_request = affiliates_program_set_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/affiliates/program", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -221,16 +229,20 @@ pub async fn affiliates_program_set(configuration: &configuration::Configuration
     }
 }
 
-pub async fn affiliates_update(configuration: &configuration::Configuration, affiliate_id: &str, affiliates_update_request: models::AffiliatesUpdateRequest) -> Result<serde_json::Value, Error<AffiliatesUpdateError>> {
+pub async fn affiliates_update(configuration: &configuration::Configuration, affiliate_id: &str, affiliates_update_request: models::AffiliatesUpdateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<AffiliatesUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_affiliate_id = affiliate_id;
     let p_body_affiliates_update_request = affiliates_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/affiliates/{affiliateId}", configuration.base_path, affiliateId=crate::apis::urlencode(p_path_affiliate_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

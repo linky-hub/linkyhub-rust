@@ -46,7 +46,7 @@ Name | Type | Description  | Required | Notes
 
 ## products_delete
 
-> serde_json::Value products_delete(product_id)
+> serde_json::Value products_delete(product_id, idempotency_key)
 Delete a product that has never sold, and its block. Sold products can only be deactivated.
 
 ### Parameters
@@ -55,6 +55,7 @@ Delete a product that has never sold, and its block. Sold products can only be d
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **product_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -74,7 +75,7 @@ Name | Type | Description  | Required | Notes
 
 ## products_files_add
 
-> serde_json::Value products_files_add(product_id, file)
+> serde_json::Value products_files_add(product_id, file, idempotency_key)
 Attach a file buyers receive after paying (multipart, part \"file\").
 
 ### Parameters
@@ -84,6 +85,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **product_id** | **String** |  | [required] |
 **file** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -103,7 +105,7 @@ Name | Type | Description  | Required | Notes
 
 ## products_files_delete
 
-> serde_json::Value products_files_delete(product_id, asset_id)
+> serde_json::Value products_files_delete(product_id, asset_id, idempotency_key)
 Remove a delivered file. Buyers who already downloaded it keep their copy.
 
 ### Parameters
@@ -113,6 +115,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **product_id** | **String** |  | [required] |
 **asset_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -191,7 +194,7 @@ Name | Type | Description  | Required | Notes
 
 ## products_make_course
 
-> serde_json::Value products_make_course(product_id)
+> serde_json::Value products_make_course(product_id, idempotency_key)
 Turn a product into a course, so buyers get its lessons.
 
 ### Parameters
@@ -200,6 +203,7 @@ Turn a product into a course, so buyers get its lessons.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **product_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -219,7 +223,7 @@ Name | Type | Description  | Required | Notes
 
 ## products_update
 
-> models::ProductsList200ResponseDataInner products_update(product_id, products_update_request)
+> models::ProductsList200ResponseDataInner products_update(product_id, products_update_request, idempotency_key)
 Change a product. Only the fields sent change; images replace the whole gallery.
 
 ### Parameters
@@ -229,6 +233,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **product_id** | **String** |  | [required] |
 **products_update_request** | [**ProductsUpdateRequest**](ProductsUpdateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

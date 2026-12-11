@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 ## pixels_delete
 
-> serde_json::Value pixels_delete(provider)
+> serde_json::Value pixels_delete(provider, idempotency_key)
 Remove a provider’s pixel from the page.
 
 ### Parameters
@@ -21,6 +21,7 @@ Remove a provider’s pixel from the page.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **provider** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -65,7 +66,7 @@ This endpoint does not need any parameter.
 
 ## pixels_set
 
-> serde_json::Value pixels_set(provider, pixels_set_request)
+> serde_json::Value pixels_set(provider, pixels_set_request, idempotency_key)
 Add or change a provider’s pixel id (paid plans). An empty id removes it.
 
 ### Parameters
@@ -75,6 +76,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **provider** | **String** |  | [required] |
 **pixels_set_request** | [**PixelsSetRequest**](PixelsSetRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

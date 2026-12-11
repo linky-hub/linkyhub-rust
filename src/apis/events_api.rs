@@ -80,15 +80,19 @@ pub enum EventsUpdateError {
 }
 
 
-pub async fn events_cancel(configuration: &configuration::Configuration, event_id: &str) -> Result<serde_json::Value, Error<EventsCancelError>> {
+pub async fn events_cancel(configuration: &configuration::Configuration, event_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<EventsCancelError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_event_id = event_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/events/{eventId}/cancel", configuration.base_path, eventId=crate::apis::urlencode(p_path_event_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -122,15 +126,19 @@ pub async fn events_cancel(configuration: &configuration::Configuration, event_i
     }
 }
 
-pub async fn events_create(configuration: &configuration::Configuration, events_create_request: models::EventsCreateRequest) -> Result<serde_json::Value, Error<EventsCreateError>> {
+pub async fn events_create(configuration: &configuration::Configuration, events_create_request: models::EventsCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<EventsCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_events_create_request = events_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/events", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -165,15 +173,19 @@ pub async fn events_create(configuration: &configuration::Configuration, events_
     }
 }
 
-pub async fn events_delete(configuration: &configuration::Configuration, event_id: &str) -> Result<serde_json::Value, Error<EventsDeleteError>> {
+pub async fn events_delete(configuration: &configuration::Configuration, event_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<EventsDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_event_id = event_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/events/{eventId}", configuration.base_path, eventId=crate::apis::urlencode(p_path_event_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -331,16 +343,20 @@ pub async fn events_registrations(configuration: &configuration::Configuration, 
     }
 }
 
-pub async fn events_status(configuration: &configuration::Configuration, event_id: &str, events_status_request: models::EventsStatusRequest) -> Result<serde_json::Value, Error<EventsStatusError>> {
+pub async fn events_status(configuration: &configuration::Configuration, event_id: &str, events_status_request: models::EventsStatusRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<EventsStatusError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_event_id = event_id;
     let p_body_events_status_request = events_status_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/events/{eventId}/status", configuration.base_path, eventId=crate::apis::urlencode(p_path_event_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -375,16 +391,20 @@ pub async fn events_status(configuration: &configuration::Configuration, event_i
     }
 }
 
-pub async fn events_update(configuration: &configuration::Configuration, event_id: &str, events_create_request: models::EventsCreateRequest) -> Result<serde_json::Value, Error<EventsUpdateError>> {
+pub async fn events_update(configuration: &configuration::Configuration, event_id: &str, events_create_request: models::EventsCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<EventsUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_event_id = event_id;
     let p_body_events_create_request = events_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/events/{eventId}", configuration.base_path, eventId=crate::apis::urlencode(p_path_event_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

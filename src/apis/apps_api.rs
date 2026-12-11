@@ -112,15 +112,19 @@ pub enum AppsWebhookTestError {
 }
 
 
-pub async fn apps_create(configuration: &configuration::Configuration, apps_create_request: models::AppsCreateRequest) -> Result<serde_json::Value, Error<AppsCreateError>> {
+pub async fn apps_create(configuration: &configuration::Configuration, apps_create_request: models::AppsCreateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<AppsCreateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_apps_create_request = apps_create_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/apps", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -152,15 +156,19 @@ pub async fn apps_create(configuration: &configuration::Configuration, apps_crea
     }
 }
 
-pub async fn apps_delete(configuration: &configuration::Configuration, app_id: &str) -> Result<serde_json::Value, Error<AppsDeleteError>> {
+pub async fn apps_delete(configuration: &configuration::Configuration, app_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<AppsDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_app_id = app_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/apps/{appId}", configuration.base_path, appId=crate::apis::urlencode(p_path_app_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -267,15 +275,19 @@ pub async fn apps_list(configuration: &configuration::Configuration, ) -> Result
     }
 }
 
-pub async fn apps_rotate_secret(configuration: &configuration::Configuration, app_id: &str) -> Result<serde_json::Value, Error<AppsRotateSecretError>> {
+pub async fn apps_rotate_secret(configuration: &configuration::Configuration, app_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<AppsRotateSecretError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_app_id = app_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/apps/{appId}/rotate-secret", configuration.base_path, appId=crate::apis::urlencode(p_path_app_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -306,15 +318,19 @@ pub async fn apps_rotate_secret(configuration: &configuration::Configuration, ap
     }
 }
 
-pub async fn apps_submit(configuration: &configuration::Configuration, app_id: &str) -> Result<serde_json::Value, Error<AppsSubmitError>> {
+pub async fn apps_submit(configuration: &configuration::Configuration, app_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<AppsSubmitError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_app_id = app_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/apps/{appId}/submit", configuration.base_path, appId=crate::apis::urlencode(p_path_app_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -345,16 +361,20 @@ pub async fn apps_submit(configuration: &configuration::Configuration, app_id: &
     }
 }
 
-pub async fn apps_update(configuration: &configuration::Configuration, app_id: &str, apps_update_request: models::AppsUpdateRequest) -> Result<serde_json::Value, Error<AppsUpdateError>> {
+pub async fn apps_update(configuration: &configuration::Configuration, app_id: &str, apps_update_request: models::AppsUpdateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<AppsUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_app_id = app_id;
     let p_body_apps_update_request = apps_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/apps/{appId}", configuration.base_path, appId=crate::apis::urlencode(p_path_app_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -386,15 +406,19 @@ pub async fn apps_update(configuration: &configuration::Configuration, app_id: &
     }
 }
 
-pub async fn apps_webhook_delete(configuration: &configuration::Configuration, app_id: &str) -> Result<serde_json::Value, Error<AppsWebhookDeleteError>> {
+pub async fn apps_webhook_delete(configuration: &configuration::Configuration, app_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<AppsWebhookDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_app_id = app_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/apps/{appId}/webhook", configuration.base_path, appId=crate::apis::urlencode(p_path_app_id));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -464,15 +488,19 @@ pub async fn apps_webhook_get(configuration: &configuration::Configuration, app_
     }
 }
 
-pub async fn apps_webhook_rotate_secret(configuration: &configuration::Configuration, app_id: &str) -> Result<serde_json::Value, Error<AppsWebhookRotateSecretError>> {
+pub async fn apps_webhook_rotate_secret(configuration: &configuration::Configuration, app_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<AppsWebhookRotateSecretError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_app_id = app_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/apps/{appId}/webhook/rotate-secret", configuration.base_path, appId=crate::apis::urlencode(p_path_app_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -503,16 +531,20 @@ pub async fn apps_webhook_rotate_secret(configuration: &configuration::Configura
     }
 }
 
-pub async fn apps_webhook_set(configuration: &configuration::Configuration, app_id: &str, apps_webhook_set_request: models::AppsWebhookSetRequest) -> Result<serde_json::Value, Error<AppsWebhookSetError>> {
+pub async fn apps_webhook_set(configuration: &configuration::Configuration, app_id: &str, apps_webhook_set_request: models::AppsWebhookSetRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<AppsWebhookSetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_app_id = app_id;
     let p_body_apps_webhook_set_request = apps_webhook_set_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/apps/{appId}/webhook", configuration.base_path, appId=crate::apis::urlencode(p_path_app_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -544,15 +576,19 @@ pub async fn apps_webhook_set(configuration: &configuration::Configuration, app_
     }
 }
 
-pub async fn apps_webhook_test(configuration: &configuration::Configuration, app_id: &str) -> Result<serde_json::Value, Error<AppsWebhookTestError>> {
+pub async fn apps_webhook_test(configuration: &configuration::Configuration, app_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<AppsWebhookTestError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_app_id = app_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/apps/{appId}/webhook/test", configuration.base_path, appId=crate::apis::urlencode(p_path_app_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

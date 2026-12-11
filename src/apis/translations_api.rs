@@ -23,6 +23,14 @@ pub enum TranslationsDeleteError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`translations_get_block`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TranslationsGetBlockError {
+    DefaultResponse(models::ProfileGetDefaultResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`translations_list`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -39,6 +47,14 @@ pub enum TranslationsSaveError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`translations_set_block`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TranslationsSetBlockError {
+    DefaultResponse(models::ProfileGetDefaultResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`translations_set_default`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -48,12 +64,59 @@ pub enum TranslationsSetDefaultError {
 }
 
 
-pub async fn translations_delete(configuration: &configuration::Configuration, locale: &str) -> Result<serde_json::Value, Error<TranslationsDeleteError>> {
+pub async fn translations_delete(configuration: &configuration::Configuration, locale: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TranslationsDeleteError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_locale = locale;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/page/translations/{locale}", configuration.base_path, locale=crate::apis::urlencode(p_path_locale));
     let mut req_builder = configuration.client.request(reqwest::Method::DELETE, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    if let Some(ref token) = configuration.oauth_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TranslationsDeleteError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn translations_get_block(configuration: &configuration::Configuration, locale: &str, block_id: &str) -> Result<serde_json::Value, Error<TranslationsGetBlockError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_locale = locale;
+    let p_path_block_id = block_id;
+
+    let uri_str = format!("{}/page/translations/{locale}/blocks/{blockId}", configuration.base_path, locale=crate::apis::urlencode(p_path_locale), blockId=crate::apis::urlencode(p_path_block_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
@@ -85,7 +148,7 @@ pub async fn translations_delete(configuration: &configuration::Configuration, l
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<TranslationsDeleteError> = serde_json::from_str(&content).ok();
+        let entity: Option<TranslationsGetBlockError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -130,16 +193,20 @@ pub async fn translations_list(configuration: &configuration::Configuration, ) -
     }
 }
 
-pub async fn translations_save(configuration: &configuration::Configuration, locale: &str, translations_save_request: models::TranslationsSaveRequest) -> Result<serde_json::Value, Error<TranslationsSaveError>> {
+pub async fn translations_save(configuration: &configuration::Configuration, locale: &str, translations_save_request: models::TranslationsSaveRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TranslationsSaveError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_locale = locale;
     let p_body_translations_save_request = translations_save_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/page/translations/{locale}", configuration.base_path, locale=crate::apis::urlencode(p_path_locale));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -174,15 +241,68 @@ pub async fn translations_save(configuration: &configuration::Configuration, loc
     }
 }
 
-pub async fn translations_set_default(configuration: &configuration::Configuration, translations_set_default_request: models::TranslationsSetDefaultRequest) -> Result<serde_json::Value, Error<TranslationsSetDefaultError>> {
+pub async fn translations_set_block(configuration: &configuration::Configuration, locale: &str, block_id: &str, translations_set_block_request: models::TranslationsSetBlockRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TranslationsSetBlockError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_locale = locale;
+    let p_path_block_id = block_id;
+    let p_body_translations_set_block_request = translations_set_block_request;
+    let p_header_idempotency_key = idempotency_key;
+
+    let uri_str = format!("{}/page/translations/{locale}/blocks/{blockId}", configuration.base_path, locale=crate::apis::urlencode(p_path_locale), blockId=crate::apis::urlencode(p_path_block_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    if let Some(ref token) = configuration.oauth_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_translations_set_block_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<TranslationsSetBlockError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn translations_set_default(configuration: &configuration::Configuration, translations_set_default_request: models::TranslationsSetDefaultRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<TranslationsSetDefaultError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_translations_set_default_request = translations_set_default_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/page/locale", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

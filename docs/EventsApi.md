@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 ## events_cancel
 
-> serde_json::Value events_cancel(event_id)
+> serde_json::Value events_cancel(event_id, idempotency_key)
 Mark an event cancelled. Use this instead of delete once people have registered.
 
 ### Parameters
@@ -26,6 +26,7 @@ Mark an event cancelled. Use this instead of delete once people have registered.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **event_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -45,7 +46,7 @@ Name | Type | Description  | Required | Notes
 
 ## events_create
 
-> serde_json::Value events_create(events_create_request)
+> serde_json::Value events_create(events_create_request, idempotency_key)
 Create an event. Drafts are private until published.
 
 ### Parameters
@@ -54,6 +55,7 @@ Create an event. Drafts are private until published.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **events_create_request** | [**EventsCreateRequest**](EventsCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -73,7 +75,7 @@ Name | Type | Description  | Required | Notes
 
 ## events_delete
 
-> serde_json::Value events_delete(event_id)
+> serde_json::Value events_delete(event_id, idempotency_key)
 Delete an event.
 
 ### Parameters
@@ -82,6 +84,7 @@ Delete an event.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **event_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -182,7 +185,7 @@ Name | Type | Description  | Required | Notes
 
 ## events_status
 
-> serde_json::Value events_status(event_id, events_status_request)
+> serde_json::Value events_status(event_id, events_status_request, idempotency_key)
 Publish, go live, end or cancel an event, without resending its details.
 
 ### Parameters
@@ -192,6 +195,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **event_id** | **String** |  | [required] |
 **events_status_request** | [**EventsStatusRequest**](EventsStatusRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -211,7 +215,7 @@ Name | Type | Description  | Required | Notes
 
 ## events_update
 
-> serde_json::Value events_update(event_id, events_create_request)
+> serde_json::Value events_update(event_id, events_create_request, idempotency_key)
 Replace an event’s details. Registrants see the change immediately.
 
 ### Parameters
@@ -221,6 +225,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **event_id** | **String** |  | [required] |
 **events_create_request** | [**EventsCreateRequest**](EventsCreateRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

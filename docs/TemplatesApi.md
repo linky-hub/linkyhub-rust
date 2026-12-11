@@ -63,7 +63,7 @@ This endpoint does not need any parameter.
 
 ## templates_submit
 
-> serde_json::Value templates_submit(templates_submit_request)
+> serde_json::Value templates_submit(templates_submit_request, idempotency_key)
 Submit the page’s layout and look to the template gallery. Links and text are stripped first.
 
 ### Parameters
@@ -72,6 +72,7 @@ Submit the page’s layout and look to the template gallery. Links and text are 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **templates_submit_request** | [**TemplatesSubmitRequest**](TemplatesSubmitRequest.md) |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 
@@ -91,7 +92,7 @@ Name | Type | Description  | Required | Notes
 
 ## templates_withdraw
 
-> serde_json::Value templates_withdraw(template_id)
+> serde_json::Value templates_withdraw(template_id, idempotency_key)
 Withdraw a submission that is still waiting for review.
 
 ### Parameters
@@ -100,6 +101,7 @@ Withdraw a submission that is still waiting for review.
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **template_id** | **String** |  | [required] |
+**idempotency_key** | Option<**String**> | A unique key per action (a UUID). A retry with the same key returns the first response (header `idempotent-replayed: true`) instead of running again; with a different request, a 409. Kept 24 hours. |  |
 
 ### Return type
 

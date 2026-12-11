@@ -15,10 +15,58 @@ use crate::{apis::ResponseContent, models};
 use super::{Error, configuration, ContentType};
 
 
+/// struct for typed errors of method [`pages_apply`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PagesApplyError {
+    DefaultResponse(models::ProfileGetDefaultResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`pages_apply_template`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum PagesApplyTemplateError {
+    DefaultResponse(models::ProfileGetDefaultResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`pages_click_webhook_get`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PagesClickWebhookGetError {
+    DefaultResponse(models::ProfileGetDefaultResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`pages_click_webhook_rotate`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PagesClickWebhookRotateError {
+    DefaultResponse(models::ProfileGetDefaultResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`pages_click_webhook_set`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PagesClickWebhookSetError {
+    DefaultResponse(models::ProfileGetDefaultResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`pages_click_webhook_test`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PagesClickWebhookTestError {
+    DefaultResponse(models::ProfileGetDefaultResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`pages_export`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PagesExportError {
     DefaultResponse(models::ProfileGetDefaultResponse),
     UnknownValue(serde_json::Value),
 }
@@ -47,10 +95,42 @@ pub enum PagesMainError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`pages_motion`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PagesMotionError {
+    DefaultResponse(models::ProfileGetDefaultResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`pages_plan`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PagesPlanError {
+    DefaultResponse(models::ProfileGetDefaultResponse),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`pages_publish`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum PagesPublishError {
+    DefaultResponse(models::ProfileGetDefaultResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`pages_render`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PagesRenderError {
+    DefaultResponse(models::ProfileGetDefaultResponse),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`pages_responsive`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum PagesResponsiveError {
     DefaultResponse(models::ProfileGetDefaultResponse),
     UnknownValue(serde_json::Value),
 }
@@ -88,16 +168,68 @@ pub enum PagesUpdateError {
 }
 
 
-pub async fn pages_apply_template(configuration: &configuration::Configuration, page_id: &str, pages_apply_template_request: models::PagesApplyTemplateRequest) -> Result<serde_json::Value, Error<PagesApplyTemplateError>> {
+pub async fn pages_apply(configuration: &configuration::Configuration, page_id: &str, pages_apply_request: models::PagesApplyRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<PagesApplyError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_page_id = page_id;
+    let p_body_pages_apply_request = pages_apply_request;
+    let p_header_idempotency_key = idempotency_key;
+
+    let uri_str = format!("{}/pages/{pageId}/apply", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    if let Some(ref token) = configuration.oauth_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_pages_apply_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PagesApplyError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn pages_apply_template(configuration: &configuration::Configuration, page_id: &str, pages_apply_template_request: models::PagesApplyTemplateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<PagesApplyTemplateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_page_id = page_id;
     let p_body_pages_apply_template_request = pages_apply_template_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/pages/{pageId}/template", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -128,6 +260,230 @@ pub async fn pages_apply_template(configuration: &configuration::Configuration, 
     } else {
         let content = resp.text().await?;
         let entity: Option<PagesApplyTemplateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn pages_click_webhook_get(configuration: &configuration::Configuration, page_id: &str) -> Result<serde_json::Value, Error<PagesClickWebhookGetError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_page_id = page_id;
+
+    let uri_str = format!("{}/pages/{pageId}/click-webhook", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    if let Some(ref token) = configuration.oauth_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PagesClickWebhookGetError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn pages_click_webhook_rotate(configuration: &configuration::Configuration, page_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<PagesClickWebhookRotateError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_page_id = page_id;
+    let p_header_idempotency_key = idempotency_key;
+
+    let uri_str = format!("{}/pages/{pageId}/click-webhook/rotate", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    if let Some(ref token) = configuration.oauth_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PagesClickWebhookRotateError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn pages_click_webhook_set(configuration: &configuration::Configuration, page_id: &str, pages_click_webhook_set_request: models::PagesClickWebhookSetRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<PagesClickWebhookSetError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_page_id = page_id;
+    let p_body_pages_click_webhook_set_request = pages_click_webhook_set_request;
+    let p_header_idempotency_key = idempotency_key;
+
+    let uri_str = format!("{}/pages/{pageId}/click-webhook", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    if let Some(ref token) = configuration.oauth_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_pages_click_webhook_set_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PagesClickWebhookSetError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn pages_click_webhook_test(configuration: &configuration::Configuration, page_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<PagesClickWebhookTestError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_page_id = page_id;
+    let p_header_idempotency_key = idempotency_key;
+
+    let uri_str = format!("{}/pages/{pageId}/click-webhook/test", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    if let Some(ref token) = configuration.oauth_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PagesClickWebhookTestError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn pages_export(configuration: &configuration::Configuration, page_id: &str) -> Result<serde_json::Value, Error<PagesExportError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_page_id = page_id;
+
+    let uri_str = format!("{}/pages/{pageId}/export", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    if let Some(ref token) = configuration.oauth_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PagesExportError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -172,16 +528,20 @@ pub async fn pages_list(configuration: &configuration::Configuration, ) -> Resul
     }
 }
 
-pub async fn pages_lock(configuration: &configuration::Configuration, page_id: &str, pages_lock_request: models::PagesLockRequest) -> Result<serde_json::Value, Error<PagesLockError>> {
+pub async fn pages_lock(configuration: &configuration::Configuration, page_id: &str, pages_lock_request: models::PagesLockRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<PagesLockError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_page_id = page_id;
     let p_body_pages_lock_request = pages_lock_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/pages/{pageId}/lock", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -256,13 +616,179 @@ pub async fn pages_main(configuration: &configuration::Configuration, ) -> Resul
     }
 }
 
-pub async fn pages_publish(configuration: &configuration::Configuration, page_id: &str) -> Result<serde_json::Value, Error<PagesPublishError>> {
+pub async fn pages_motion(configuration: &configuration::Configuration, page_id: &str, pages_motion_request: models::PagesMotionRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<PagesMotionError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_page_id = page_id;
+    let p_body_pages_motion_request = pages_motion_request;
+    let p_header_idempotency_key = idempotency_key;
+
+    let uri_str = format!("{}/pages/{pageId}/motion", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    if let Some(ref token) = configuration.oauth_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_pages_motion_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PagesMotionError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn pages_plan(configuration: &configuration::Configuration, page_id: &str, pages_plan_request: models::PagesPlanRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<PagesPlanError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_page_id = page_id;
+    let p_body_pages_plan_request = pages_plan_request;
+    let p_header_idempotency_key = idempotency_key;
+
+    let uri_str = format!("{}/pages/{pageId}/plan", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    if let Some(ref token) = configuration.oauth_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_pages_plan_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PagesPlanError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn pages_publish(configuration: &configuration::Configuration, page_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<PagesPublishError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_page_id = page_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/pages/{pageId}/publish", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    if let Some(ref token) = configuration.oauth_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PagesPublishError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn pages_render(configuration: &configuration::Configuration, page_id: &str, draft: Option<bool>, width: Option<i32>, height: Option<i32>, scheme: Option<&str>, format: Option<&str>, freeze: Option<bool>) -> Result<serde_json::Value, Error<PagesRenderError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_page_id = page_id;
+    let p_query_draft = draft;
+    let p_query_width = width;
+    let p_query_height = height;
+    let p_query_scheme = scheme;
+    let p_query_format = format;
+    let p_query_freeze = freeze;
+
+    let uri_str = format!("{}/pages/{pageId}/render", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_draft {
+        req_builder = req_builder.query(&[("draft", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_width {
+        req_builder = req_builder.query(&[("width", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_height {
+        req_builder = req_builder.query(&[("height", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_scheme {
+        req_builder = req_builder.query(&[("scheme", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_format {
+        req_builder = req_builder.query(&[("format", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_freeze {
+        req_builder = req_builder.query(&[("freeze", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
     }
@@ -293,7 +819,55 @@ pub async fn pages_publish(configuration: &configuration::Configuration, page_id
         }
     } else {
         let content = resp.text().await?;
-        let entity: Option<PagesPublishError> = serde_json::from_str(&content).ok();
+        let entity: Option<PagesRenderError> = serde_json::from_str(&content).ok();
+        Err(Error::ResponseError(ResponseContent { status, content, entity }))
+    }
+}
+
+pub async fn pages_responsive(configuration: &configuration::Configuration, page_id: &str, pages_responsive_request: models::PagesResponsiveRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<PagesResponsiveError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_page_id = page_id;
+    let p_body_pages_responsive_request = pages_responsive_request;
+    let p_header_idempotency_key = idempotency_key;
+
+    let uri_str = format!("{}/pages/{pageId}/responsive", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
+    let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    if let Some(ref token) = configuration.oauth_access_token {
+        req_builder = req_builder.bearer_auth(token.to_owned());
+    };
+    req_builder = req_builder.json(&p_body_pages_responsive_request);
+
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `serde_json::Value`"))),
+            ContentType::Unsupported(unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `serde_json::Value`")))),
+        }
+    } else {
+        let content = resp.text().await?;
+        let entity: Option<PagesResponsiveError> = serde_json::from_str(&content).ok();
         Err(Error::ResponseError(ResponseContent { status, content, entity }))
     }
 }
@@ -340,16 +914,20 @@ pub async fn pages_settings(configuration: &configuration::Configuration, page_i
     }
 }
 
-pub async fn pages_theme(configuration: &configuration::Configuration, page_id: &str, pages_theme_request: models::PagesThemeRequest) -> Result<serde_json::Value, Error<PagesThemeError>> {
+pub async fn pages_theme(configuration: &configuration::Configuration, page_id: &str, pages_theme_request: models::PagesThemeRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<PagesThemeError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_page_id = page_id;
     let p_body_pages_theme_request = pages_theme_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/pages/{pageId}/theme", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PUT, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -384,15 +962,19 @@ pub async fn pages_theme(configuration: &configuration::Configuration, page_id: 
     }
 }
 
-pub async fn pages_unpublish(configuration: &configuration::Configuration, page_id: &str) -> Result<serde_json::Value, Error<PagesUnpublishError>> {
+pub async fn pages_unpublish(configuration: &configuration::Configuration, page_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<PagesUnpublishError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_page_id = page_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/pages/{pageId}/unpublish", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -426,16 +1008,20 @@ pub async fn pages_unpublish(configuration: &configuration::Configuration, page_
     }
 }
 
-pub async fn pages_update(configuration: &configuration::Configuration, page_id: &str, pages_update_request: models::PagesUpdateRequest) -> Result<serde_json::Value, Error<PagesUpdateError>> {
+pub async fn pages_update(configuration: &configuration::Configuration, page_id: &str, pages_update_request: models::PagesUpdateRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<PagesUpdateError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_page_id = page_id;
     let p_body_pages_update_request = pages_update_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/pages/{pageId}", configuration.base_path, pageId=crate::apis::urlencode(p_path_page_id));
     let mut req_builder = configuration.client.request(reqwest::Method::PATCH, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());

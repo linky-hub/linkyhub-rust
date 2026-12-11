@@ -72,16 +72,20 @@ pub enum OrdersResendReceiptError {
 }
 
 
-pub async fn orders_fulfil(configuration: &configuration::Configuration, order_id: &str, orders_fulfil_request: models::OrdersFulfilRequest) -> Result<serde_json::Value, Error<OrdersFulfilError>> {
+pub async fn orders_fulfil(configuration: &configuration::Configuration, order_id: &str, orders_fulfil_request: models::OrdersFulfilRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<OrdersFulfilError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_order_id = order_id;
     let p_body_orders_fulfil_request = orders_fulfil_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/orders/{orderId}/fulfil", configuration.base_path, orderId=crate::apis::urlencode(p_path_order_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -158,16 +162,20 @@ pub async fn orders_get(configuration: &configuration::Configuration, order_id: 
     }
 }
 
-pub async fn orders_grant_downloads(configuration: &configuration::Configuration, order_id: &str, orders_grant_downloads_request: models::OrdersGrantDownloadsRequest) -> Result<serde_json::Value, Error<OrdersGrantDownloadsError>> {
+pub async fn orders_grant_downloads(configuration: &configuration::Configuration, order_id: &str, orders_grant_downloads_request: models::OrdersGrantDownloadsRequest, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<OrdersGrantDownloadsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_order_id = order_id;
     let p_body_orders_grant_downloads_request = orders_grant_downloads_request;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/orders/{orderId}/grant-downloads", configuration.base_path, orderId=crate::apis::urlencode(p_path_order_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
@@ -355,15 +363,19 @@ pub async fn orders_refunds(configuration: &configuration::Configuration, order_
     }
 }
 
-pub async fn orders_resend_receipt(configuration: &configuration::Configuration, order_id: &str) -> Result<serde_json::Value, Error<OrdersResendReceiptError>> {
+pub async fn orders_resend_receipt(configuration: &configuration::Configuration, order_id: &str, idempotency_key: Option<&str>) -> Result<serde_json::Value, Error<OrdersResendReceiptError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_order_id = order_id;
+    let p_header_idempotency_key = idempotency_key;
 
     let uri_str = format!("{}/orders/{orderId}/resend-receipt", configuration.base_path, orderId=crate::apis::urlencode(p_path_order_id));
     let mut req_builder = configuration.client.request(reqwest::Method::POST, &uri_str);
 
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(param_value) = p_header_idempotency_key {
+        req_builder = req_builder.header("Idempotency-Key", param_value.to_string());
     }
     if let Some(ref token) = configuration.bearer_access_token {
         req_builder = req_builder.bearer_auth(token.to_owned());
