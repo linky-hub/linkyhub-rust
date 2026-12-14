@@ -14,6 +14,8 @@ use serde::{Deserialize, Serialize};
 /// PagesThemeRequestThemeResponsiveMobileComponents : Component look overrides for this device (same shape as Theme.components).
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PagesThemeRequestThemeResponsiveMobileComponents {
+    #[serde(rename = "text", skip_serializing_if = "Option::is_none")]
+    pub text: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsText>>,
     #[serde(rename = "inputs", skip_serializing_if = "Option::is_none")]
     pub inputs: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsInputs>>,
     #[serde(rename = "controls", skip_serializing_if = "Option::is_none")]
@@ -24,26 +26,66 @@ pub struct PagesThemeRequestThemeResponsiveMobileComponents {
     pub buttons: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsButtons>>,
     #[serde(rename = "page", skip_serializing_if = "Option::is_none")]
     pub page: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsPage>>,
+    #[serde(rename = "scrollers", skip_serializing_if = "Option::is_none")]
+    pub scrollers: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsScrollers>>,
     #[serde(rename = "surfaces", skip_serializing_if = "Option::is_none")]
     pub surfaces: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsSurfaces>>,
     #[serde(rename = "widgets", skip_serializing_if = "Option::is_none")]
     pub widgets: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsWidgets>>,
+    #[serde(rename = "commerce", skip_serializing_if = "Option::is_none")]
+    pub commerce: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsCommerce>>,
+    #[serde(rename = "sheet", skip_serializing_if = "Option::is_none")]
+    pub sheet: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsSheet>>,
+    #[serde(rename = "behaviour", skip_serializing_if = "Option::is_none")]
+    pub behaviour: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsBehaviour>>,
+    #[serde(rename = "overlay", skip_serializing_if = "Option::is_none")]
+    pub overlay: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsOverlay>>,
+    #[serde(rename = "disclosure", skip_serializing_if = "Option::is_none")]
+    pub disclosure: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsDisclosure>>,
+    #[serde(rename = "motion", skip_serializing_if = "Option::is_none")]
+    pub motion: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsMotion>>,
+    #[serde(rename = "feedback", skip_serializing_if = "Option::is_none")]
+    pub feedback: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsFeedback>>,
     #[serde(rename = "spacing", skip_serializing_if = "Option::is_none")]
     pub spacing: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsSpacing>>,
+    #[serde(rename = "jumpNav", skip_serializing_if = "Option::is_none")]
+    pub jump_nav: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsJumpNav>>,
+    #[serde(rename = "look", skip_serializing_if = "Option::is_none")]
+    pub look: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsLook>>,
+    #[serde(rename = "media", skip_serializing_if = "Option::is_none")]
+    pub media: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsMedia>>,
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsLabels>>,
+    #[serde(rename = "pageSettings", skip_serializing_if = "Option::is_none")]
+    pub page_settings: Option<Box<models::PagesThemeRequestThemeResponsiveMobileComponentsPageSettings>>,
 }
 
 impl PagesThemeRequestThemeResponsiveMobileComponents {
     /// Component look overrides for this device (same shape as Theme.components).
     pub fn new() -> PagesThemeRequestThemeResponsiveMobileComponents {
         PagesThemeRequestThemeResponsiveMobileComponents {
+            text: None,
             inputs: None,
             controls: None,
             slider: None,
             buttons: None,
             page: None,
+            scrollers: None,
             surfaces: None,
             widgets: None,
+            commerce: None,
+            sheet: None,
+            behaviour: None,
+            overlay: None,
+            disclosure: None,
+            motion: None,
+            feedback: None,
             spacing: None,
+            jump_nav: None,
+            look: None,
+            media: None,
+            labels: None,
+            page_settings: None,
         }
     }
 }

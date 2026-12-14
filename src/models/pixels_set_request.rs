@@ -15,12 +15,16 @@ use serde::{Deserialize, Serialize};
 pub struct PixelsSetRequest {
     #[serde(rename = "pixelId")]
     pub pixel_id: String,
+    /// Provider fields (see pixels.list `fields`) and `category`: analytics | marketing.
+    #[serde(rename = "extra", skip_serializing_if = "Option::is_none")]
+    pub extra: Option<std::collections::HashMap<String, String>>,
 }
 
 impl PixelsSetRequest {
     pub fn new(pixel_id: String) -> PixelsSetRequest {
         PixelsSetRequest {
             pixel_id,
+            extra: None,
         }
     }
 }

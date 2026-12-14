@@ -6,7 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**products_create**](ProductsApi.md#products_create) | **POST** /products | Create a product, and the block that sells it, with optional images and variants. Live immediately. An optional Idempotency-Key header makes a retry return the first product (kept 24 hours).
 [**products_delete**](ProductsApi.md#products_delete) | **DELETE** /products/{productId} | Delete a product that has never sold, and its block. Sold products can only be deactivated.
-[**products_files_add**](ProductsApi.md#products_files_add) | **POST** /products/{productId}/files | Attach a file buyers receive after paying (multipart, part \"file\").
+[**products_files_add**](ProductsApi.md#products_files_add) | **POST** /products/{productId}/files | Attach a file buyers receive after paying (multipart, part \"file\"; ≤500 MB).
 [**products_files_delete**](ProductsApi.md#products_files_delete) | **DELETE** /products/{productId}/files/{assetId} | Remove a delivered file. Buyers who already downloaded it keep their copy.
 [**products_get**](ProductsApi.md#products_get) | **GET** /products/{productId} | One product in full, with its images and variants.
 [**products_list**](ProductsApi.md#products_list) | **GET** /products | Products, newest first, with prices, images, variants, stock and sales. Paginated.
@@ -76,7 +76,7 @@ Name | Type | Description  | Required | Notes
 ## products_files_add
 
 > serde_json::Value products_files_add(product_id, file, idempotency_key)
-Attach a file buyers receive after paying (multipart, part \"file\").
+Attach a file buyers receive after paying (multipart, part \"file\"; ≤500 MB).
 
 ### Parameters
 

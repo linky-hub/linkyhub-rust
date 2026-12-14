@@ -13,28 +13,64 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
+    /// Corners
+    #[serde(rename = "corners", skip_serializing_if = "Option::is_none")]
+    pub corners: Option<Corners>,
+    /// Corner roundness (px, 0 to 48)
+    #[serde(rename = "roundness", skip_serializing_if = "Option::is_none")]
+    pub roundness: Option<i32>,
     /// Card background
     #[serde(rename = "cardBg", skip_serializing_if = "Option::is_none")]
     pub card_bg: Option<String>,
     /// Card border
     #[serde(rename = "cardBorder", skip_serializing_if = "Option::is_none")]
     pub card_border: Option<String>,
-    /// Card border width (px)
+    /// Card border width (px, 0 to 8)
     #[serde(rename = "cardBorderWidth", skip_serializing_if = "Option::is_none")]
     pub card_border_width: Option<i32>,
-    /// Card radius (px)
+    /// Card radius (px, 0 to 48)
     #[serde(rename = "cardRadius", skip_serializing_if = "Option::is_none")]
     pub card_radius: Option<i32>,
     /// Card shadow
     #[serde(rename = "cardShadow", skip_serializing_if = "Option::is_none")]
     pub card_shadow: Option<CardShadow>,
-    /// Card glass blur (px)
+    /// Card glass blur (px, 0 to 40)
     #[serde(rename = "cardBlur", skip_serializing_if = "Option::is_none")]
     pub card_blur: Option<i32>,
+    /// Outline base colour (cards, tiles, chips; default the text colour)
+    #[serde(rename = "outlineColor", skip_serializing_if = "Option::is_none")]
+    pub outline_color: Option<String>,
+    /// Outline strength (% of built-in; keeps weak/normal/hover steps)
+    #[serde(rename = "outlineStrength", skip_serializing_if = "Option::is_none")]
+    pub outline_strength: Option<OutlineStrength>,
+    /// Tint base colour (tiles, rows, placeholders; default the text colour)
+    #[serde(rename = "tintBg", skip_serializing_if = "Option::is_none")]
+    pub tint_bg: Option<String>,
+    /// Tint strength (% of built-in; keeps the steps)
+    #[serde(rename = "tintStrength", skip_serializing_if = "Option::is_none")]
+    pub tint_strength: Option<TintStrength>,
+    /// Floating element shadow (buttons, popovers)
+    #[serde(rename = "floatShadow", skip_serializing_if = "Option::is_none")]
+    pub float_shadow: Option<FloatShadow>,
+    /// Shadow colour (every shadow preset)
+    #[serde(rename = "shadowColor", skip_serializing_if = "Option::is_none")]
+    pub shadow_color: Option<String>,
+    /// Shadow strength (%, 0 to 200)
+    #[serde(rename = "shadowStrength", skip_serializing_if = "Option::is_none")]
+    pub shadow_strength: Option<i32>,
+    /// Scrim on media (labels, overlays)
+    #[serde(rename = "scrimBg", skip_serializing_if = "Option::is_none")]
+    pub scrim_bg: Option<String>,
+    /// Text on scrim
+    #[serde(rename = "scrimText", skip_serializing_if = "Option::is_none")]
+    pub scrim_text: Option<String>,
+    /// Media letterbox background
+    #[serde(rename = "mediaBg", skip_serializing_if = "Option::is_none")]
+    pub media_bg: Option<String>,
     /// Divider colour
     #[serde(rename = "dividerColor", skip_serializing_if = "Option::is_none")]
     pub divider_color: Option<String>,
-    /// Divider width (px)
+    /// Divider width (px, 0 to 8)
     #[serde(rename = "dividerWidth", skip_serializing_if = "Option::is_none")]
     pub divider_width: Option<i32>,
     /// Divider style
@@ -52,7 +88,7 @@ pub struct PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
     /// Selected chip text
     #[serde(rename = "chipActiveText", skip_serializing_if = "Option::is_none")]
     pub chip_active_text: Option<String>,
-    /// Chip radius (px)
+    /// Chip radius (px, 0 to 40)
     #[serde(rename = "chipRadius", skip_serializing_if = "Option::is_none")]
     pub chip_radius: Option<i32>,
     /// Tooltip background
@@ -61,53 +97,101 @@ pub struct PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
     /// Tooltip text
     #[serde(rename = "tooltipText", skip_serializing_if = "Option::is_none")]
     pub tooltip_text: Option<String>,
-    /// Tooltip radius (px)
+    /// Tooltip radius (px, 0 to 24)
     #[serde(rename = "tooltipRadius", skip_serializing_if = "Option::is_none")]
     pub tooltip_radius: Option<i32>,
     /// Modal overlay
     #[serde(rename = "overlay", skip_serializing_if = "Option::is_none")]
     pub overlay: Option<String>,
-    /// Modal overlay blur (px)
+    /// Modal overlay blur (px, 0 to 40)
     #[serde(rename = "overlayBlur", skip_serializing_if = "Option::is_none")]
     pub overlay_blur: Option<i32>,
+    /// Full-screen image backdrop (unset = modal overlay)
+    #[serde(rename = "lightboxBg", skip_serializing_if = "Option::is_none")]
+    pub lightbox_bg: Option<String>,
+    /// Full-screen image backdrop blur (px, 0 to 24)
+    #[serde(rename = "lightboxBlur", skip_serializing_if = "Option::is_none")]
+    pub lightbox_blur: Option<i32>,
     /// Modal background
     #[serde(rename = "modalBg", skip_serializing_if = "Option::is_none")]
     pub modal_bg: Option<String>,
-    /// Modal radius (px)
+    /// Modal text
+    #[serde(rename = "modalText", skip_serializing_if = "Option::is_none")]
+    pub modal_text: Option<String>,
+    /// Modal radius (px, 0 to 48)
     #[serde(rename = "modalRadius", skip_serializing_if = "Option::is_none")]
     pub modal_radius: Option<i32>,
     /// Modal entrance
     #[serde(rename = "modalAnimation", skip_serializing_if = "Option::is_none")]
     pub modal_animation: Option<ModalAnimation>,
+    /// Modal entrance duration (ms, 0 to 800)
+    #[serde(rename = "modalMs", skip_serializing_if = "Option::is_none")]
+    pub modal_ms: Option<i32>,
     /// Toast background
     #[serde(rename = "toastBg", skip_serializing_if = "Option::is_none")]
     pub toast_bg: Option<String>,
     /// Toast text
     #[serde(rename = "toastText", skip_serializing_if = "Option::is_none")]
     pub toast_text: Option<String>,
-    /// Toast radius (px)
+    /// Toast radius (px, 0 to 32)
     #[serde(rename = "toastRadius", skip_serializing_if = "Option::is_none")]
     pub toast_radius: Option<i32>,
+    /// Toast position
+    #[serde(rename = "toastPosition", skip_serializing_if = "Option::is_none")]
+    pub toast_position: Option<ToastPosition>,
+    /// Toast distance from the screen edge (px, 0 to 96)
+    #[serde(rename = "toastOffset", skip_serializing_if = "Option::is_none")]
+    pub toast_offset: Option<i32>,
+    /// Toast shows for (ms, 1000 to 15000)
+    #[serde(rename = "toastDurationMs", skip_serializing_if = "Option::is_none")]
+    pub toast_duration_ms: Option<i32>,
+    /// Error toast background (unset = the error colour)
+    #[serde(rename = "toastErrorBg", skip_serializing_if = "Option::is_none")]
+    pub toast_error_bg: Option<String>,
+    /// Error toast text
+    #[serde(rename = "toastErrorText", skip_serializing_if = "Option::is_none")]
+    pub toast_error_text: Option<String>,
     /// Loading shimmer base
     #[serde(rename = "skeletonBase", skip_serializing_if = "Option::is_none")]
     pub skeleton_base: Option<String>,
     /// Loading shimmer shine
     #[serde(rename = "skeletonShine", skip_serializing_if = "Option::is_none")]
     pub skeleton_shine: Option<String>,
-    /// Loading shimmer radius (px)
+    /// Loading shimmer radius (px, 0 to 32)
     #[serde(rename = "skeletonRadius", skip_serializing_if = "Option::is_none")]
     pub skeleton_radius: Option<i32>,
+    /// Loading placeholder animation
+    #[serde(rename = "skeletonStyle", skip_serializing_if = "Option::is_none")]
+    pub skeleton_style: Option<SkeletonStyle>,
+    /// Loading placeholder cycle (ms, 600 to 4000)
+    #[serde(rename = "skeletonMs", skip_serializing_if = "Option::is_none")]
+    pub skeleton_ms: Option<i32>,
+    /// Card hover
+    #[serde(rename = "cardHover", skip_serializing_if = "Option::is_none")]
+    pub card_hover: Option<CardHover>,
 }
 
 impl PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
     pub fn new() -> PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
         PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
+            corners: None,
+            roundness: None,
             card_bg: None,
             card_border: None,
             card_border_width: None,
             card_radius: None,
             card_shadow: None,
             card_blur: None,
+            outline_color: None,
+            outline_strength: None,
+            tint_bg: None,
+            tint_strength: None,
+            float_shadow: None,
+            shadow_color: None,
+            shadow_strength: None,
+            scrim_bg: None,
+            scrim_text: None,
+            media_bg: None,
             divider_color: None,
             divider_width: None,
             divider_style: None,
@@ -121,16 +205,42 @@ impl PagesThemeRequestThemeResponsiveMobileComponentsSurfaces {
             tooltip_radius: None,
             overlay: None,
             overlay_blur: None,
+            lightbox_bg: None,
+            lightbox_blur: None,
             modal_bg: None,
+            modal_text: None,
             modal_radius: None,
             modal_animation: None,
+            modal_ms: None,
             toast_bg: None,
             toast_text: None,
             toast_radius: None,
+            toast_position: None,
+            toast_offset: None,
+            toast_duration_ms: None,
+            toast_error_bg: None,
+            toast_error_text: None,
             skeleton_base: None,
             skeleton_shine: None,
             skeleton_radius: None,
+            skeleton_style: None,
+            skeleton_ms: None,
+            card_hover: None,
         }
+    }
+}
+/// Corners
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Corners {
+    #[serde(rename = "match-buttons")]
+    MatchButtons,
+    #[serde(rename = "custom")]
+    Custom,
+}
+
+impl Default for Corners {
+    fn default() -> Corners {
+        Self::MatchButtons
     }
 }
 /// Card shadow
@@ -152,6 +262,84 @@ pub enum CardShadow {
 
 impl Default for CardShadow {
     fn default() -> CardShadow {
+        Self::None
+    }
+}
+/// Outline strength (% of built-in; keeps weak/normal/hover steps)
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum OutlineStrength {
+    #[serde(rename = "0")]
+    Variant0,
+    #[serde(rename = "25")]
+    Variant25,
+    #[serde(rename = "50")]
+    Variant50,
+    #[serde(rename = "75")]
+    Variant75,
+    #[serde(rename = "100")]
+    Variant100,
+    #[serde(rename = "125")]
+    Variant125,
+    #[serde(rename = "150")]
+    Variant150,
+    #[serde(rename = "200")]
+    Variant200,
+    #[serde(rename = "300")]
+    Variant300,
+}
+
+impl Default for OutlineStrength {
+    fn default() -> OutlineStrength {
+        Self::Variant0
+    }
+}
+/// Tint strength (% of built-in; keeps the steps)
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum TintStrength {
+    #[serde(rename = "0")]
+    Variant0,
+    #[serde(rename = "25")]
+    Variant25,
+    #[serde(rename = "50")]
+    Variant50,
+    #[serde(rename = "75")]
+    Variant75,
+    #[serde(rename = "100")]
+    Variant100,
+    #[serde(rename = "125")]
+    Variant125,
+    #[serde(rename = "150")]
+    Variant150,
+    #[serde(rename = "200")]
+    Variant200,
+    #[serde(rename = "300")]
+    Variant300,
+}
+
+impl Default for TintStrength {
+    fn default() -> TintStrength {
+        Self::Variant0
+    }
+}
+/// Floating element shadow (buttons, popovers)
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum FloatShadow {
+    #[serde(rename = "none")]
+    None,
+    #[serde(rename = "sm")]
+    Sm,
+    #[serde(rename = "md")]
+    Md,
+    #[serde(rename = "lg")]
+    Lg,
+    #[serde(rename = "hard")]
+    Hard,
+    #[serde(rename = "glow")]
+    Glow,
+}
+
+impl Default for FloatShadow {
+    fn default() -> FloatShadow {
         Self::None
     }
 }
@@ -187,6 +375,60 @@ pub enum ModalAnimation {
 impl Default for ModalAnimation {
     fn default() -> ModalAnimation {
         Self::Up
+    }
+}
+/// Toast position
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum ToastPosition {
+    #[serde(rename = "bottom")]
+    Bottom,
+    #[serde(rename = "top")]
+    Top,
+    #[serde(rename = "bottom-left")]
+    BottomLeft,
+    #[serde(rename = "bottom-right")]
+    BottomRight,
+    #[serde(rename = "top-right")]
+    TopRight,
+}
+
+impl Default for ToastPosition {
+    fn default() -> ToastPosition {
+        Self::Bottom
+    }
+}
+/// Loading placeholder animation
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum SkeletonStyle {
+    #[serde(rename = "shimmer")]
+    Shimmer,
+    #[serde(rename = "pulse")]
+    Pulse,
+    #[serde(rename = "static")]
+    Static,
+}
+
+impl Default for SkeletonStyle {
+    fn default() -> SkeletonStyle {
+        Self::Shimmer
+    }
+}
+/// Card hover
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum CardHover {
+    #[serde(rename = "ring")]
+    Ring,
+    #[serde(rename = "lift")]
+    Lift,
+    #[serde(rename = "shadow")]
+    Shadow,
+    #[serde(rename = "none")]
+    None,
+}
+
+impl Default for CardHover {
+    fn default() -> CardHover {
+        Self::Ring
     }
 }
 

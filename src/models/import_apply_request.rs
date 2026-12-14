@@ -17,6 +17,16 @@ pub struct ImportApplyRequest {
     pub links: Vec<models::ImportApplyRequestLinksInner>,
     #[serde(rename = "replaceExisting")]
     pub replace_existing: bool,
+    #[serde(rename = "includeSocials", skip_serializing_if = "Option::is_none")]
+    pub include_socials: Option<bool>,
+    #[serde(rename = "socials", skip_serializing_if = "Option::is_none")]
+    pub socials: Option<Vec<models::ImportApplyRequestSocialsInner>>,
+    #[serde(rename = "includeTheme", skip_serializing_if = "Option::is_none")]
+    pub include_theme: Option<bool>,
+    #[serde(rename = "theme", skip_serializing_if = "Option::is_none")]
+    pub theme: Option<Box<models::ImportApplyRequestTheme>>,
+    #[serde(rename = "hideImportedLinks", skip_serializing_if = "Option::is_none")]
+    pub hide_imported_links: Option<bool>,
 }
 
 impl ImportApplyRequest {
@@ -24,6 +34,11 @@ impl ImportApplyRequest {
         ImportApplyRequest {
             links,
             replace_existing,
+            include_socials: None,
+            socials: None,
+            include_theme: None,
+            theme: None,
+            hide_imported_links: None,
         }
     }
 }

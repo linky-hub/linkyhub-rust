@@ -15,8 +15,9 @@ use serde::{Deserialize, Serialize};
 pub struct PagesThemeRequestThemeResponsiveMobile {
     #[serde(rename = "backgroundType", skip_serializing_if = "Option::is_none")]
     pub background_type: Option<BackgroundType>,
-    #[serde(rename = "backgroundColor", skip_serializing_if = "Option::is_none")]
-    pub background_color: Option<String>,
+    /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+    #[serde(rename = "backgroundColor", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub background_color: Option<Option<String>>,
     #[serde(rename = "backgroundImageUrl", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub background_image_url: Option<Option<String>>,
     #[serde(rename = "backgroundVideoUrl", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]

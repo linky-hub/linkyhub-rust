@@ -16,12 +16,18 @@ pub struct PagesThemeRequestThemeResponsiveMobileComponentsPage {
     /// Focus ring colour
     #[serde(rename = "focusColor", skip_serializing_if = "Option::is_none")]
     pub focus_color: Option<String>,
-    /// Focus ring width (px)
+    /// Focus ring width (px, 0 to 6)
     #[serde(rename = "focusWidth", skip_serializing_if = "Option::is_none")]
     pub focus_width: Option<i32>,
-    /// Focus ring offset (px)
+    /// Focus ring offset (px, -2 to 8)
     #[serde(rename = "focusOffset", skip_serializing_if = "Option::is_none")]
     pub focus_offset: Option<i32>,
+    /// Focus ring style (app = the built-in indigo)
+    #[serde(rename = "focusStyle", skip_serializing_if = "Option::is_none")]
+    pub focus_style: Option<FocusStyle>,
+    /// Show the focus ring on click too (not only keyboard)
+    #[serde(rename = "focusOnClick", skip_serializing_if = "Option::is_none")]
+    pub focus_on_click: Option<FocusOnClick>,
     /// Selection background
     #[serde(rename = "selectionBg", skip_serializing_if = "Option::is_none")]
     pub selection_bg: Option<String>,
@@ -31,19 +37,19 @@ pub struct PagesThemeRequestThemeResponsiveMobileComponentsPage {
     /// Caret
     #[serde(rename = "caret", skip_serializing_if = "Option::is_none")]
     pub caret: Option<String>,
-    /// Scrollbar
+    /// Page scrollbar
     #[serde(rename = "scrollbar", skip_serializing_if = "Option::is_none")]
     pub scrollbar: Option<Scrollbar>,
-    /// Scrollbar width (px)
+    /// Page scrollbar width (px, 2 to 20)
     #[serde(rename = "scrollbarWidth", skip_serializing_if = "Option::is_none")]
     pub scrollbar_width: Option<i32>,
-    /// Scrollbar track
+    /// Page scrollbar track
     #[serde(rename = "scrollbarTrack", skip_serializing_if = "Option::is_none")]
     pub scrollbar_track: Option<String>,
-    /// Scrollbar thumb
+    /// Page scrollbar thumb
     #[serde(rename = "scrollbarThumb", skip_serializing_if = "Option::is_none")]
     pub scrollbar_thumb: Option<String>,
-    /// Scrollbar radius (px)
+    /// Page scrollbar radius (px, 0 to 12)
     #[serde(rename = "scrollbarRadius", skip_serializing_if = "Option::is_none")]
     pub scrollbar_radius: Option<i32>,
     /// Link colour
@@ -66,6 +72,8 @@ impl PagesThemeRequestThemeResponsiveMobileComponentsPage {
             focus_color: None,
             focus_width: None,
             focus_offset: None,
+            focus_style: None,
+            focus_on_click: None,
             selection_bg: None,
             selection_text: None,
             caret: None,
@@ -81,7 +89,39 @@ impl PagesThemeRequestThemeResponsiveMobileComponentsPage {
         }
     }
 }
-/// Scrollbar
+/// Focus ring style (app = the built-in indigo)
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum FocusStyle {
+    #[serde(rename = "app")]
+    App,
+    #[serde(rename = "accent")]
+    Accent,
+    #[serde(rename = "ring")]
+    Ring,
+    #[serde(rename = "glow")]
+    Glow,
+}
+
+impl Default for FocusStyle {
+    fn default() -> FocusStyle {
+        Self::App
+    }
+}
+/// Show the focus ring on click too (not only keyboard)
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum FocusOnClick {
+    #[serde(rename = "off")]
+    Off,
+    #[serde(rename = "on")]
+    On,
+}
+
+impl Default for FocusOnClick {
+    fn default() -> FocusOnClick {
+        Self::Off
+    }
+}
+/// Page scrollbar
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Scrollbar {
     #[serde(rename = "auto")]

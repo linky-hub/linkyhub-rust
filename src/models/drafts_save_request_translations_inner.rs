@@ -16,7 +16,7 @@ pub struct DraftsSaveRequestTranslationsInner {
     #[serde(rename = "locale")]
     pub locale: String,
     #[serde(rename = "profileOverrides", skip_serializing_if = "Option::is_none")]
-    pub profile_overrides: Option<Box<models::TranslationsSaveRequestProfileOverrides>>,
+    pub profile_overrides: Option<Box<models::DraftsSaveRequestTranslationsInnerProfileOverrides>>,
     #[serde(rename = "seoTitle", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub seo_title: Option<Option<String>>,
     #[serde(rename = "seoDescription", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]

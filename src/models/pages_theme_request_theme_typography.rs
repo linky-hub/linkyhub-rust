@@ -17,20 +17,50 @@ pub struct PagesThemeRequestThemeTypography {
     pub heading_font: Option<String>,
     #[serde(rename = "buttonFont", skip_serializing_if = "Option::is_none")]
     pub button_font: Option<String>,
+    /// Number in px, 14 to 72.
     #[serde(rename = "nameSize", skip_serializing_if = "Option::is_none")]
     pub name_size: Option<i32>,
+    /// Number in px, 12 to 22.
     #[serde(rename = "bodySize", skip_serializing_if = "Option::is_none")]
     pub body_size: Option<i32>,
+    /// Number in px, 12 to 22.
     #[serde(rename = "buttonSize", skip_serializing_if = "Option::is_none")]
     pub button_size: Option<i32>,
+    /// Block titles and section headings (h2, h3). Absent = each one's built-in size.
+    #[serde(rename = "headingSize", skip_serializing_if = "Option::is_none")]
+    pub heading_size: Option<i32>,
+    /// Number in px, 11 to 24.
+    #[serde(rename = "bioSize", skip_serializing_if = "Option::is_none")]
+    pub bio_size: Option<i32>,
+    /// Image and media captions.
+    #[serde(rename = "captionSize", skip_serializing_if = "Option::is_none")]
+    pub caption_size: Option<i32>,
     #[serde(rename = "headingWeight", skip_serializing_if = "Option::is_none")]
     pub heading_weight: Option<HeadingWeight>,
+    #[serde(rename = "bodyWeight", skip_serializing_if = "Option::is_none")]
+    pub body_weight: Option<BodyWeight>,
+    #[serde(rename = "nameWeight", skip_serializing_if = "Option::is_none")]
+    pub name_weight: Option<NameWeight>,
+    /// Link buttons.
+    #[serde(rename = "buttonWeight", skip_serializing_if = "Option::is_none")]
+    pub button_weight: Option<ButtonWeight>,
+    #[serde(rename = "nameCase", skip_serializing_if = "Option::is_none")]
+    pub name_case: Option<NameCase>,
+    #[serde(rename = "headingCase", skip_serializing_if = "Option::is_none")]
+    pub heading_case: Option<HeadingCase>,
+    /// balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent = auto.
+    #[serde(rename = "textWrap", skip_serializing_if = "Option::is_none")]
+    pub text_wrap: Option<TextWrap>,
+    /// Number in × the font size (unitless), 1 to 2.2.
     #[serde(rename = "lineHeight", skip_serializing_if = "Option::is_none")]
     pub line_height: Option<f64>,
+    /// Number in em, -0.05 to 0.3.
     #[serde(rename = "letterSpacing", skip_serializing_if = "Option::is_none")]
     pub letter_spacing: Option<f64>,
+    /// Number in em, -0.05 to 0.3.
     #[serde(rename = "headingLetterSpacing", skip_serializing_if = "Option::is_none")]
     pub heading_letter_spacing: Option<f64>,
+    /// Uploaded fonts; several files may share a family (one per weight/style).
     #[serde(rename = "customFonts", skip_serializing_if = "Option::is_none")]
     pub custom_fonts: Option<Vec<models::PagesThemeRequestThemeTypographyCustomFontsInner>>,
 }
@@ -43,7 +73,16 @@ impl PagesThemeRequestThemeTypography {
             name_size: None,
             body_size: None,
             button_size: None,
+            heading_size: None,
+            bio_size: None,
+            caption_size: None,
             heading_weight: None,
+            body_weight: None,
+            name_weight: None,
+            button_weight: None,
+            name_case: None,
+            heading_case: None,
+            text_wrap: None,
             line_height: None,
             letter_spacing: None,
             heading_letter_spacing: None,
@@ -71,6 +110,130 @@ pub enum HeadingWeight {
 impl Default for HeadingWeight {
     fn default() -> HeadingWeight {
         Self::Variant400
+    }
+}
+/// 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum BodyWeight {
+    #[serde(rename = "300")]
+    Variant300,
+    #[serde(rename = "400")]
+    Variant400,
+    #[serde(rename = "500")]
+    Variant500,
+    #[serde(rename = "600")]
+    Variant600,
+    #[serde(rename = "700")]
+    Variant700,
+    #[serde(rename = "800")]
+    Variant800,
+    #[serde(rename = "900")]
+    Variant900,
+}
+
+impl Default for BodyWeight {
+    fn default() -> BodyWeight {
+        Self::Variant300
+    }
+}
+/// 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum NameWeight {
+    #[serde(rename = "300")]
+    Variant300,
+    #[serde(rename = "400")]
+    Variant400,
+    #[serde(rename = "500")]
+    Variant500,
+    #[serde(rename = "600")]
+    Variant600,
+    #[serde(rename = "700")]
+    Variant700,
+    #[serde(rename = "800")]
+    Variant800,
+    #[serde(rename = "900")]
+    Variant900,
+}
+
+impl Default for NameWeight {
+    fn default() -> NameWeight {
+        Self::Variant300
+    }
+}
+/// Link buttons.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum ButtonWeight {
+    #[serde(rename = "300")]
+    Variant300,
+    #[serde(rename = "400")]
+    Variant400,
+    #[serde(rename = "500")]
+    Variant500,
+    #[serde(rename = "600")]
+    Variant600,
+    #[serde(rename = "700")]
+    Variant700,
+    #[serde(rename = "800")]
+    Variant800,
+    #[serde(rename = "900")]
+    Variant900,
+}
+
+impl Default for ButtonWeight {
+    fn default() -> ButtonWeight {
+        Self::Variant300
+    }
+}
+/// 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum NameCase {
+    #[serde(rename = "none")]
+    None,
+    #[serde(rename = "uppercase")]
+    Uppercase,
+    #[serde(rename = "lowercase")]
+    Lowercase,
+    #[serde(rename = "capitalize")]
+    Capitalize,
+}
+
+impl Default for NameCase {
+    fn default() -> NameCase {
+        Self::None
+    }
+}
+/// 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum HeadingCase {
+    #[serde(rename = "none")]
+    None,
+    #[serde(rename = "uppercase")]
+    Uppercase,
+    #[serde(rename = "lowercase")]
+    Lowercase,
+    #[serde(rename = "capitalize")]
+    Capitalize,
+}
+
+impl Default for HeadingCase {
+    fn default() -> HeadingCase {
+        Self::None
+    }
+}
+/// balance evens out heading lines; pretty avoids a lone last word in paragraphs. Absent = auto.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum TextWrap {
+    #[serde(rename = "auto")]
+    Auto,
+    #[serde(rename = "balance")]
+    Balance,
+    #[serde(rename = "pretty")]
+    Pretty,
+}
+
+impl Default for TextWrap {
+    fn default() -> TextWrap {
+        Self::Auto
     }
 }
 

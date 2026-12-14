@@ -17,6 +17,12 @@ pub struct PagesThemeRequestThemeTypographyCustomFontsInner {
     pub family: String,
     #[serde(rename = "url")]
     pub url: String,
+    /// The weight this file is (100 to 900). Upload several files with the same family for regular, bold… Absent = 400.
+    #[serde(rename = "weight", skip_serializing_if = "Option::is_none")]
+    pub weight: Option<i32>,
+    /// Absent = normal.
+    #[serde(rename = "style", skip_serializing_if = "Option::is_none")]
+    pub style: Option<Style>,
 }
 
 impl PagesThemeRequestThemeTypographyCustomFontsInner {
@@ -24,7 +30,23 @@ impl PagesThemeRequestThemeTypographyCustomFontsInner {
         PagesThemeRequestThemeTypographyCustomFontsInner {
             family,
             url,
+            weight: None,
+            style: None,
         }
+    }
+}
+/// Absent = normal.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Style {
+    #[serde(rename = "normal")]
+    Normal,
+    #[serde(rename = "italic")]
+    Italic,
+}
+
+impl Default for Style {
+    fn default() -> Style {
+        Self::Normal
     }
 }
 
