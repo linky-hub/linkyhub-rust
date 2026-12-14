@@ -33,6 +33,12 @@ pub struct PagesPlanRequestLinkSettings {
     pub follow_domains: Option<Vec<String>>,
     #[serde(rename = "nofollowDomains", skip_serializing_if = "Option::is_none")]
     pub nofollow_domains: Option<Vec<String>>,
+    /// Mark every link on the page as sensitive or age-restricted (links can override).
+    #[serde(rename = "defaultGate", skip_serializing_if = "Option::is_none")]
+    pub default_gate: Option<DefaultGate>,
+    /// Credit a sale to the last link clicked within this many days (0 = off).
+    #[serde(rename = "attributionDays", skip_serializing_if = "Option::is_none")]
+    pub attribution_days: Option<i32>,
 }
 
 impl PagesPlanRequestLinkSettings {
@@ -48,6 +54,8 @@ impl PagesPlanRequestLinkSettings {
             sponsored_domains: None,
             follow_domains: None,
             nofollow_domains: None,
+            default_gate: None,
+            attribution_days: None,
         }
     }
 }
@@ -77,6 +85,22 @@ pub enum DefaultFollow {
 impl Default for DefaultFollow {
     fn default() -> DefaultFollow {
         Self::Nofollow
+    }
+}
+/// Mark every link on the page as sensitive or age-restricted (links can override).
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum DefaultGate {
+    #[serde(rename = "none")]
+    None,
+    #[serde(rename = "sensitive")]
+    Sensitive,
+    #[serde(rename = "age")]
+    Age,
+}
+
+impl Default for DefaultGate {
+    fn default() -> DefaultGate {
+        Self::None
     }
 }
 

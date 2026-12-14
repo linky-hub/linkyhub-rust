@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **locale** | **String** |  | 
-**profile_overrides** | Option<[**models::TranslationsSaveRequestProfileOverrides**](translations_save_request_profileOverrides.md)> |  | [optional]
+**profile_overrides** | Option<[**models::DraftsSaveRequestTranslationsInnerProfileOverrides**](drafts_save_request_translations_inner_profileOverrides.md)> |  | [optional]
 **seo_title** | Option<**String**> |  | [optional]
 **seo_description** | Option<**String**> |  | [optional]
 **is_published** | Option<**bool**> |  | [optional]

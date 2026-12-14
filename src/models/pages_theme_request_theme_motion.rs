@@ -16,12 +16,13 @@ pub struct PagesThemeRequestThemeMotion {
     /// none turns every effect off; visitors who prefer reduced motion always get none.
     #[serde(rename = "level", skip_serializing_if = "Option::is_none")]
     pub level: Option<Level>,
-    /// Blocks fade in as they scroll into view.
     #[serde(rename = "reveal", skip_serializing_if = "Option::is_none")]
-    pub reveal: Option<bool>,
+    pub reveal: Option<Box<models::PagesThemeRequestThemeMotionReveal>>,
     /// A thin bar at the top that fills as the visitor scrolls.
     #[serde(rename = "progressBar", skip_serializing_if = "Option::is_none")]
     pub progress_bar: Option<bool>,
+    #[serde(rename = "progress", skip_serializing_if = "Option::is_none")]
+    pub progress: Option<Box<models::PagesThemeRequestThemeMotionProgress>>,
     /// A skippable opening: the avatar (logo) or the display name, once per visit.
     #[serde(rename = "intro", skip_serializing_if = "Option::is_none")]
     pub intro: Option<Intro>,
@@ -38,17 +39,39 @@ pub struct PagesThemeRequestThemeMotion {
     /// session: once per visit; always: on every page load.
     #[serde(rename = "introRepeat", skip_serializing_if = "Option::is_none")]
     pub intro_repeat: Option<IntroRepeat>,
+    #[serde(rename = "introStyle", skip_serializing_if = "Option::is_none")]
+    pub intro_style: Option<Box<models::PagesThemeRequestThemeMotionIntroStyle>>,
     /// Desktop only; the system cursor stays usable.
     #[serde(rename = "cursor", skip_serializing_if = "Option::is_none")]
     pub cursor: Option<Cursor>,
     #[serde(rename = "cursorEmoji", skip_serializing_if = "Option::is_none")]
     pub cursor_emoji: Option<String>,
+    #[serde(rename = "cursorStyle", skip_serializing_if = "Option::is_none")]
+    pub cursor_style: Option<Box<models::PagesThemeRequestThemeMotionCursorStyle>>,
     /// Fading dots behind the pointer; full level only.
     #[serde(rename = "cursorTrail", skip_serializing_if = "Option::is_none")]
     pub cursor_trail: Option<bool>,
-    /// Shows a light/dark switch that sets data-lh-scheme on the page.
+    #[serde(rename = "trail", skip_serializing_if = "Option::is_none")]
+    pub trail: Option<Box<models::PagesThemeRequestThemeMotionTrail>>,
+    /// Global switch for effects (page defaults and every block style.effects); false turns them all off.
+    #[serde(rename = "effects", skip_serializing_if = "Option::is_none")]
+    pub effects: Option<bool>,
+    /// A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block's own style.effects for a target wins there.
+    #[serde(rename = "effectsPreset", skip_serializing_if = "Option::is_none")]
+    pub effects_preset: Option<EffectsPreset>,
+    #[serde(rename = "effectsDefaults", skip_serializing_if = "Option::is_none")]
+    pub effects_defaults: Option<Box<models::PagesThemeRequestThemeMotionEffectsDefaults>>,
+    /// Multiplies every effect's intensity; 0 turns them off.
+    #[serde(rename = "effectsIntensity", skip_serializing_if = "Option::is_none")]
+    pub effects_intensity: Option<f64>,
+    /// Speeds every effect up (2 = twice as fast) or down (0.5 = half speed).
+    #[serde(rename = "effectsSpeed", skip_serializing_if = "Option::is_none")]
+    pub effects_speed: Option<f64>,
+    /// Legacy: same as scheme.toggle.enabled.
     #[serde(rename = "colorSchemeToggle", skip_serializing_if = "Option::is_none")]
     pub color_scheme_toggle: Option<bool>,
+    #[serde(rename = "scheme", skip_serializing_if = "Option::is_none")]
+    pub scheme: Option<Box<models::PagesThemeRequestThemeMotionScheme>>,
 }
 
 impl PagesThemeRequestThemeMotion {
@@ -57,16 +80,26 @@ impl PagesThemeRequestThemeMotion {
             level: None,
             reveal: None,
             progress_bar: None,
+            progress: None,
             intro: None,
             intro_skip: None,
             intro_skip_label: None,
             intro_skip_position: None,
             intro_duration_ms: None,
             intro_repeat: None,
+            intro_style: None,
             cursor: None,
             cursor_emoji: None,
+            cursor_style: None,
             cursor_trail: None,
+            trail: None,
+            effects: None,
+            effects_preset: None,
+            effects_defaults: None,
+            effects_intensity: None,
+            effects_speed: None,
             color_scheme_toggle: None,
+            scheme: None,
         }
     }
 }
@@ -166,6 +199,26 @@ pub enum Cursor {
 impl Default for Cursor {
     fn default() -> Cursor {
         Self::Default
+    }
+}
+/// A ready-made set of effects for the whole page (avatar, name, buttons, cards…). A block's own style.effects for a target wins there.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum EffectsPreset {
+    #[serde(rename = "none")]
+    None,
+    #[serde(rename = "playful")]
+    Playful,
+    #[serde(rename = "premium")]
+    Premium,
+    #[serde(rename = "neon")]
+    Neon,
+    #[serde(rename = "calm")]
+    Calm,
+}
+
+impl Default for EffectsPreset {
+    fn default() -> EffectsPreset {
+        Self::None
     }
 }
 

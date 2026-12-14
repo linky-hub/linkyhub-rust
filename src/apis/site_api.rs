@@ -93,15 +93,19 @@ pub async fn site_check(configuration: &configuration::Configuration, url: Optio
     }
 }
 
-pub async fn site_get(configuration: &configuration::Configuration, path: Option<&str>) -> Result<serde_json::Value, Error<SiteGetError>> {
+pub async fn site_get(configuration: &configuration::Configuration, path: Option<&str>, subpages: Option<bool>) -> Result<serde_json::Value, Error<SiteGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_path = path;
+    let p_query_subpages = subpages;
 
     let uri_str = format!("{}/site", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
 
     if let Some(ref param_value) = p_query_path {
         req_builder = req_builder.query(&[("path", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_subpages {
+        req_builder = req_builder.query(&[("subpages", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());
@@ -138,11 +142,12 @@ pub async fn site_get(configuration: &configuration::Configuration, path: Option
     }
 }
 
-pub async fn site_proxy_snippet(configuration: &configuration::Configuration, platform: &str, path: Option<&str>, host: Option<&str>) -> Result<serde_json::Value, Error<SiteProxySnippetError>> {
+pub async fn site_proxy_snippet(configuration: &configuration::Configuration, platform: &str, path: Option<&str>, host: Option<&str>, subpages: Option<bool>) -> Result<serde_json::Value, Error<SiteProxySnippetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_platform = platform;
     let p_query_path = path;
     let p_query_host = host;
+    let p_query_subpages = subpages;
 
     let uri_str = format!("{}/site/proxy-snippet", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
@@ -153,6 +158,9 @@ pub async fn site_proxy_snippet(configuration: &configuration::Configuration, pl
     }
     if let Some(ref param_value) = p_query_host {
         req_builder = req_builder.query(&[("host", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_subpages {
+        req_builder = req_builder.query(&[("subpages", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());

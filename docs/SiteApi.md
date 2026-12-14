@@ -41,7 +41,7 @@ Name | Type | Description  | Required | Notes
 
 ## site_get
 
-> serde_json::Value site_get(path)
+> serde_json::Value site_get(path, subpages)
 Serving the page on your own site: its address there (the canonical) and ready-made setups. A proxy must send the `x-linkhub-proxy: 1` header.
 
 ### Parameters
@@ -50,6 +50,7 @@ Serving the page on your own site: its address there (the canonical) and ready-m
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **path** | Option<**String**> |  |  |
+**subpages** | Option<**bool**> |  |  |
 
 ### Return type
 
@@ -69,7 +70,7 @@ Name | Type | Description  | Required | Notes
 
 ## site_proxy_snippet
 
-> serde_json::Value site_proxy_snippet(platform, path, host)
+> serde_json::Value site_proxy_snippet(platform, path, host, subpages)
 One ready-made proxy setup for serving the page at a path on your site: nginx, cloudflare-worker, vercel, next, caddy (or iframe). Serves /path and /path/ without a redirect, rewrites redirects, strips Cookie/Authorization and Set-Cookie, answers only on your host.
 
 ### Parameters
@@ -80,6 +81,7 @@ Name | Type | Description  | Required | Notes
 **platform** | **String** |  | [required] |
 **path** | Option<**String**> |  |  |
 **host** | Option<**String**> |  |  |
+**subpages** | Option<**bool**> |  |  |
 
 ### Return type
 

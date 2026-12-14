@@ -13,16 +13,35 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PagesThemeRequestThemeResponsiveMobileTypography {
+    /// Number in px, 14 to 72.
     #[serde(rename = "nameSize", skip_serializing_if = "Option::is_none")]
     pub name_size: Option<i32>,
+    /// Number in px, 12 to 22.
     #[serde(rename = "bodySize", skip_serializing_if = "Option::is_none")]
     pub body_size: Option<i32>,
+    /// Number in px, 12 to 22.
     #[serde(rename = "buttonSize", skip_serializing_if = "Option::is_none")]
     pub button_size: Option<i32>,
+    /// Number in × the font size (unitless), 1 to 2.2.
     #[serde(rename = "lineHeight", skip_serializing_if = "Option::is_none")]
     pub line_height: Option<f64>,
+    /// Number in em, -0.05 to 0.3.
     #[serde(rename = "letterSpacing", skip_serializing_if = "Option::is_none")]
     pub letter_spacing: Option<f64>,
+    /// Block titles and section headings (h2, h3). Absent = each one's built-in size.
+    #[serde(rename = "headingSize", skip_serializing_if = "Option::is_none")]
+    pub heading_size: Option<i32>,
+    /// Number in px, 11 to 24.
+    #[serde(rename = "bioSize", skip_serializing_if = "Option::is_none")]
+    pub bio_size: Option<i32>,
+    /// Image and media captions.
+    #[serde(rename = "captionSize", skip_serializing_if = "Option::is_none")]
+    pub caption_size: Option<i32>,
+    #[serde(rename = "headingWeight", skip_serializing_if = "Option::is_none")]
+    pub heading_weight: Option<HeadingWeight>,
+    /// Number in em, -0.05 to 0.3.
+    #[serde(rename = "headingLetterSpacing", skip_serializing_if = "Option::is_none")]
+    pub heading_letter_spacing: Option<f64>,
 }
 
 impl PagesThemeRequestThemeResponsiveMobileTypography {
@@ -33,7 +52,34 @@ impl PagesThemeRequestThemeResponsiveMobileTypography {
             button_size: None,
             line_height: None,
             letter_spacing: None,
+            heading_size: None,
+            bio_size: None,
+            caption_size: None,
+            heading_weight: None,
+            heading_letter_spacing: None,
         }
+    }
+}
+/// 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum HeadingWeight {
+    #[serde(rename = "400")]
+    Variant400,
+    #[serde(rename = "500")]
+    Variant500,
+    #[serde(rename = "600")]
+    Variant600,
+    #[serde(rename = "700")]
+    Variant700,
+    #[serde(rename = "800")]
+    Variant800,
+    #[serde(rename = "900")]
+    Variant900,
+}
+
+impl Default for HeadingWeight {
+    fn default() -> HeadingWeight {
+        Self::Variant400
     }
 }
 

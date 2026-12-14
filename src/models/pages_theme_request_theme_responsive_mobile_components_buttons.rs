@@ -22,18 +22,21 @@ pub struct PagesThemeRequestThemeResponsiveMobileComponentsButtons {
     /// Primary border
     #[serde(rename = "primaryBorder", skip_serializing_if = "Option::is_none")]
     pub primary_border: Option<String>,
-    /// Border width (px)
+    /// Border width (px, 0 to 6)
     #[serde(rename = "borderWidth", skip_serializing_if = "Option::is_none")]
     pub border_width: Option<i32>,
-    /// Radius (px)
+    /// Radius (px, 0 to 40)
     #[serde(rename = "radius", skip_serializing_if = "Option::is_none")]
     pub radius: Option<i32>,
-    /// Padding (vertical) (px)
+    /// Padding (vertical) (px, 0 to 32)
     #[serde(rename = "paddingY", skip_serializing_if = "Option::is_none")]
     pub padding_y: Option<i32>,
-    /// Padding (horizontal) (px)
+    /// Padding (horizontal) (px, 0 to 48)
     #[serde(rename = "paddingX", skip_serializing_if = "Option::is_none")]
     pub padding_x: Option<i32>,
+    /// Link blocks use this padding
+    #[serde(rename = "linkPadding", skip_serializing_if = "Option::is_none")]
+    pub link_padding: Option<LinkPadding>,
     /// Shadow
     #[serde(rename = "shadow", skip_serializing_if = "Option::is_none")]
     pub shadow: Option<Shadow>,
@@ -55,6 +58,51 @@ pub struct PagesThemeRequestThemeResponsiveMobileComponentsButtons {
     /// Ghost text
     #[serde(rename = "ghostText", skip_serializing_if = "Option::is_none")]
     pub ghost_text: Option<String>,
+    /// Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)
+    #[serde(rename = "autoText", skip_serializing_if = "Option::is_none")]
+    pub auto_text: Option<AutoText>,
+    /// Hover
+    #[serde(rename = "hover", skip_serializing_if = "Option::is_none")]
+    pub hover: Option<Hover>,
+    /// Hover amount (%, 0 to 30)
+    #[serde(rename = "hoverAmount", skip_serializing_if = "Option::is_none")]
+    pub hover_amount: Option<i32>,
+    /// Primary background on hover
+    #[serde(rename = "hoverBg", skip_serializing_if = "Option::is_none")]
+    pub hover_bg: Option<String>,
+    /// Primary text on hover
+    #[serde(rename = "hoverText", skip_serializing_if = "Option::is_none")]
+    pub hover_text: Option<String>,
+    /// Link blocks use this hover/press too
+    #[serde(rename = "linkHover", skip_serializing_if = "Option::is_none")]
+    pub link_hover: Option<LinkHover>,
+    /// Link \"Copied\" feedback
+    #[serde(rename = "feedbackStyle", skip_serializing_if = "Option::is_none")]
+    pub feedback_style: Option<FeedbackStyle>,
+    /// Size while pressed (%, 90 to 100)
+    #[serde(rename = "pressScale", skip_serializing_if = "Option::is_none")]
+    pub press_scale: Option<i32>,
+    /// Hover/press transition (ms, 0 to 600)
+    #[serde(rename = "transitionMs", skip_serializing_if = "Option::is_none")]
+    pub transition_ms: Option<i32>,
+    /// Hover/press easing
+    #[serde(rename = "transitionEase", skip_serializing_if = "Option::is_none")]
+    pub transition_ease: Option<TransitionEase>,
+    /// While submitting
+    #[serde(rename = "loadingStyle", skip_serializing_if = "Option::is_none")]
+    pub loading_style: Option<LoadingStyle>,
+    /// Text size (px, 11 to 22)
+    #[serde(rename = "fontSize", skip_serializing_if = "Option::is_none")]
+    pub font_size: Option<i32>,
+    /// Gap between icon and text (px, 0 to 24)
+    #[serde(rename = "gap", skip_serializing_if = "Option::is_none")]
+    pub gap: Option<i32>,
+    /// Secondary border width (px, 0 to 6)
+    #[serde(rename = "secondaryBorderWidth", skip_serializing_if = "Option::is_none")]
+    pub secondary_border_width: Option<i32>,
+    /// Ghost hover tint (%, 0 to 30)
+    #[serde(rename = "ghostHoverTint", skip_serializing_if = "Option::is_none")]
+    pub ghost_hover_tint: Option<i32>,
 }
 
 impl PagesThemeRequestThemeResponsiveMobileComponentsButtons {
@@ -67,6 +115,7 @@ impl PagesThemeRequestThemeResponsiveMobileComponentsButtons {
             radius: None,
             padding_y: None,
             padding_x: None,
+            link_padding: None,
             shadow: None,
             weight: None,
             text_case: None,
@@ -74,7 +123,36 @@ impl PagesThemeRequestThemeResponsiveMobileComponentsButtons {
             secondary_text: None,
             secondary_border: None,
             ghost_text: None,
+            auto_text: None,
+            hover: None,
+            hover_amount: None,
+            hover_bg: None,
+            hover_text: None,
+            link_hover: None,
+            feedback_style: None,
+            press_scale: None,
+            transition_ms: None,
+            transition_ease: None,
+            loading_style: None,
+            font_size: None,
+            gap: None,
+            secondary_border_width: None,
+            ghost_hover_tint: None,
         }
+    }
+}
+/// Link blocks use this padding
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum LinkPadding {
+    #[serde(rename = "preset")]
+    Preset,
+    #[serde(rename = "theme")]
+    Theme,
+}
+
+impl Default for LinkPadding {
+    fn default() -> LinkPadding {
+        Self::Preset
     }
 }
 /// Shadow
@@ -131,6 +209,106 @@ pub enum TextCase {
 impl Default for TextCase {
     fn default() -> TextCase {
         Self::None
+    }
+}
+/// Primary text auto-contrast (black or white, whichever reads best on the button colour; overrides Primary text)
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum AutoText {
+    #[serde(rename = "on")]
+    On,
+    #[serde(rename = "off")]
+    Off,
+}
+
+impl Default for AutoText {
+    fn default() -> AutoText {
+        Self::On
+    }
+}
+/// Hover
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Hover {
+    #[serde(rename = "brighten")]
+    Brighten,
+    #[serde(rename = "darken")]
+    Darken,
+    #[serde(rename = "lift")]
+    Lift,
+    #[serde(rename = "scale")]
+    Scale,
+    #[serde(rename = "none")]
+    None,
+}
+
+impl Default for Hover {
+    fn default() -> Hover {
+        Self::Brighten
+    }
+}
+/// Link blocks use this hover/press too
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum LinkHover {
+    #[serde(rename = "off")]
+    Off,
+    #[serde(rename = "on")]
+    On,
+}
+
+impl Default for LinkHover {
+    fn default() -> LinkHover {
+        Self::Off
+    }
+}
+/// Link \"Copied\" feedback
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum FeedbackStyle {
+    #[serde(rename = "overlay")]
+    Overlay,
+    #[serde(rename = "replaceText")]
+    ReplaceText,
+    #[serde(rename = "toast")]
+    Toast,
+}
+
+impl Default for FeedbackStyle {
+    fn default() -> FeedbackStyle {
+        Self::Overlay
+    }
+}
+/// Hover/press easing
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum TransitionEase {
+    #[serde(rename = "ease")]
+    Ease,
+    #[serde(rename = "ease-out")]
+    EaseOut,
+    #[serde(rename = "ease-in-out")]
+    EaseInOut,
+    #[serde(rename = "linear")]
+    Linear,
+    #[serde(rename = "spring")]
+    Spring,
+}
+
+impl Default for TransitionEase {
+    fn default() -> TransitionEase {
+        Self::Ease
+    }
+}
+/// While submitting
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum LoadingStyle {
+    #[serde(rename = "text")]
+    Text,
+    #[serde(rename = "spinner")]
+    Spinner,
+    #[serde(rename = "spinner+text")]
+    SpinnerPlusText,
+}
+
+impl Default for LoadingStyle {
+    fn default() -> LoadingStyle {
+        Self::Text
     }
 }
 

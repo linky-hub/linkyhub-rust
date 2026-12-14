@@ -25,6 +25,8 @@ pub struct IntegrationsSetRequestCredentials {
     pub webhook_url: Option<String>,
     #[serde(rename = "webhookSecret", skip_serializing_if = "Option::is_none")]
     pub webhook_secret: Option<String>,
+    #[serde(rename = "tagApiKey", skip_serializing_if = "Option::is_none")]
+    pub tag_api_key: Option<String>,
 }
 
 impl IntegrationsSetRequestCredentials {
@@ -36,6 +38,7 @@ impl IntegrationsSetRequestCredentials {
             publication_id: None,
             webhook_url: None,
             webhook_secret: None,
+            tag_api_key: None,
         }
     }
 }

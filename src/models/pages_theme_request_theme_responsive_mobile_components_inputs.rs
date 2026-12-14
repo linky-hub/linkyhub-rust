@@ -25,34 +25,34 @@ pub struct PagesThemeRequestThemeResponsiveMobileComponentsInputs {
     /// Border colour
     #[serde(rename = "borderColor", skip_serializing_if = "Option::is_none")]
     pub border_color: Option<String>,
-    /// Border width (px)
+    /// Border width (px, 0 to 8)
     #[serde(rename = "borderWidth", skip_serializing_if = "Option::is_none")]
     pub border_width: Option<i32>,
     /// Border style
     #[serde(rename = "borderStyle", skip_serializing_if = "Option::is_none")]
     pub border_style: Option<BorderStyle>,
-    /// Radius (px)
+    /// Radius (px, 0 to 40)
     #[serde(rename = "radius", skip_serializing_if = "Option::is_none")]
     pub radius: Option<i32>,
-    /// Padding (vertical) (px)
+    /// Padding (vertical) (px, 0 to 32)
     #[serde(rename = "paddingY", skip_serializing_if = "Option::is_none")]
     pub padding_y: Option<i32>,
-    /// Padding (horizontal) (px)
+    /// Padding (horizontal) (px, 0 to 40)
     #[serde(rename = "paddingX", skip_serializing_if = "Option::is_none")]
     pub padding_x: Option<i32>,
     /// Focus ring colour
     #[serde(rename = "focusColor", skip_serializing_if = "Option::is_none")]
     pub focus_color: Option<String>,
-    /// Focus ring width (px)
+    /// Focus ring width (px, 0 to 8)
     #[serde(rename = "focusWidth", skip_serializing_if = "Option::is_none")]
     pub focus_width: Option<i32>,
-    /// Focus ring offset (px)
+    /// Focus ring offset (px, -4 to 8)
     #[serde(rename = "focusOffset", skip_serializing_if = "Option::is_none")]
     pub focus_offset: Option<i32>,
     /// Shadow
     #[serde(rename = "shadow", skip_serializing_if = "Option::is_none")]
     pub shadow: Option<Shadow>,
-    /// Glass blur (px)
+    /// Glass blur (px, 0 to 40)
     #[serde(rename = "blur", skip_serializing_if = "Option::is_none")]
     pub blur: Option<i32>,
     /// Error colour
@@ -61,6 +61,18 @@ pub struct PagesThemeRequestThemeResponsiveMobileComponentsInputs {
     /// Date/time picker scheme
     #[serde(rename = "scheme", skip_serializing_if = "Option::is_none")]
     pub scheme: Option<Scheme>,
+    /// Text size (px, 12 to 20)
+    #[serde(rename = "fontSize", skip_serializing_if = "Option::is_none")]
+    pub font_size: Option<i32>,
+    /// Border colour on hover
+    #[serde(rename = "hoverBorderColor", skip_serializing_if = "Option::is_none")]
+    pub hover_border_color: Option<String>,
+    /// Label colour
+    #[serde(rename = "labelColor", skip_serializing_if = "Option::is_none")]
+    pub label_color: Option<String>,
+    /// Label size (px, 10 to 18)
+    #[serde(rename = "labelSize", skip_serializing_if = "Option::is_none")]
+    pub label_size: Option<i32>,
 }
 
 impl PagesThemeRequestThemeResponsiveMobileComponentsInputs {
@@ -82,6 +94,10 @@ impl PagesThemeRequestThemeResponsiveMobileComponentsInputs {
             blur: None,
             error_color: None,
             scheme: None,
+            font_size: None,
+            hover_border_color: None,
+            label_color: None,
+            label_size: None,
         }
     }
 }

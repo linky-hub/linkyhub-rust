@@ -22,16 +22,19 @@ pub struct PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
     /// Carousel arrow border
     #[serde(rename = "arrowBorder", skip_serializing_if = "Option::is_none")]
     pub arrow_border: Option<String>,
-    /// Carousel arrow radius (px)
+    /// Carousel arrow radius (px, 0 to 32)
     #[serde(rename = "arrowRadius", skip_serializing_if = "Option::is_none")]
     pub arrow_radius: Option<i32>,
+    /// Carousel arrow size (px, 24 to 64)
+    #[serde(rename = "arrowSize", skip_serializing_if = "Option::is_none")]
+    pub arrow_size: Option<i32>,
     /// Carousel dot
     #[serde(rename = "dot", skip_serializing_if = "Option::is_none")]
     pub dot: Option<String>,
     /// Carousel active dot
     #[serde(rename = "dotActive", skip_serializing_if = "Option::is_none")]
     pub dot_active: Option<String>,
-    /// Carousel dot size (px)
+    /// Carousel dot size (px, 4 to 16)
     #[serde(rename = "dotSize", skip_serializing_if = "Option::is_none")]
     pub dot_size: Option<i32>,
     /// Active tab text
@@ -52,16 +55,37 @@ pub struct PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
     /// Progress fill
     #[serde(rename = "progressFill", skip_serializing_if = "Option::is_none")]
     pub progress_fill: Option<String>,
-    /// Progress height (px)
+    /// Progress height (px, 2 to 24)
     #[serde(rename = "progressHeight", skip_serializing_if = "Option::is_none")]
     pub progress_height: Option<i32>,
-    /// Progress radius (px)
+    /// Progress radius (px, 0 to 24)
     #[serde(rename = "progressRadius", skip_serializing_if = "Option::is_none")]
     pub progress_radius: Option<i32>,
+    /// Slider handle background
+    #[serde(rename = "handleBg", skip_serializing_if = "Option::is_none")]
+    pub handle_bg: Option<String>,
+    /// Slider handle icon
+    #[serde(rename = "handleText", skip_serializing_if = "Option::is_none")]
+    pub handle_text: Option<String>,
+    /// Live badge background
+    #[serde(rename = "liveBg", skip_serializing_if = "Option::is_none")]
+    pub live_bg: Option<String>,
+    /// Live badge text
+    #[serde(rename = "liveText", skip_serializing_if = "Option::is_none")]
+    pub live_text: Option<String>,
+    /// Device mockup frame
+    #[serde(rename = "deviceFrame", skip_serializing_if = "Option::is_none")]
+    pub device_frame: Option<String>,
+    /// Video play button size (unset = each player's own)
+    #[serde(rename = "playButtonSize", skip_serializing_if = "Option::is_none")]
+    pub play_button_size: Option<PlayButtonSize>,
+    /// Video play button shape
+    #[serde(rename = "playButtonShape", skip_serializing_if = "Option::is_none")]
+    pub play_button_shape: Option<PlayButtonShape>,
     /// Testimonial avatar
     #[serde(rename = "avatarShape", skip_serializing_if = "Option::is_none")]
     pub avatar_shape: Option<AvatarShape>,
-    /// Icon size (px)
+    /// Icon size (px, 12 to 48)
     #[serde(rename = "iconSize", skip_serializing_if = "Option::is_none")]
     pub icon_size: Option<i32>,
     /// Icon stroke
@@ -76,6 +100,7 @@ impl PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
             arrow_text: None,
             arrow_border: None,
             arrow_radius: None,
+            arrow_size: None,
             dot: None,
             dot_active: None,
             dot_size: None,
@@ -87,6 +112,13 @@ impl PagesThemeRequestThemeResponsiveMobileComponentsWidgets {
             progress_fill: None,
             progress_height: None,
             progress_radius: None,
+            handle_bg: None,
+            handle_text: None,
+            live_bg: None,
+            live_text: None,
+            device_frame: None,
+            play_button_size: None,
+            play_button_shape: None,
             avatar_shape: None,
             icon_size: None,
             icon_stroke: None,
@@ -109,6 +141,38 @@ pub enum ChevronTurn {
 impl Default for ChevronTurn {
     fn default() -> ChevronTurn {
         Self::Flip
+    }
+}
+/// Video play button size (unset = each player's own)
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum PlayButtonSize {
+    #[serde(rename = "sm")]
+    Sm,
+    #[serde(rename = "md")]
+    Md,
+    #[serde(rename = "lg")]
+    Lg,
+}
+
+impl Default for PlayButtonSize {
+    fn default() -> PlayButtonSize {
+        Self::Sm
+    }
+}
+/// Video play button shape
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum PlayButtonShape {
+    #[serde(rename = "circle")]
+    Circle,
+    #[serde(rename = "rounded")]
+    Rounded,
+    #[serde(rename = "square")]
+    Square,
+}
+
+impl Default for PlayButtonShape {
+    fn default() -> PlayButtonShape {
+        Self::Circle
     }
 }
 /// Testimonial avatar

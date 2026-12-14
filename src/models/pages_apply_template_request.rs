@@ -16,13 +16,30 @@ pub struct PagesApplyTemplateRequest {
     /// The template id.
     #[serde(rename = "templateId")]
     pub template_id: String,
+    #[serde(rename = "mode", skip_serializing_if = "Option::is_none")]
+    pub mode: Option<Mode>,
 }
 
 impl PagesApplyTemplateRequest {
     pub fn new(template_id: String) -> PagesApplyTemplateRequest {
         PagesApplyTemplateRequest {
             template_id,
+            mode: None,
         }
+    }
+}
+/// 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Mode {
+    #[serde(rename = "full")]
+    Full,
+    #[serde(rename = "themeOnly")]
+    ThemeOnly,
+}
+
+impl Default for Mode {
+    fn default() -> Mode {
+        Self::Full
     }
 }
 

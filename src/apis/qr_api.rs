@@ -24,13 +24,16 @@ pub enum QrGetError {
 }
 
 
-pub async fn qr_get(configuration: &configuration::Configuration, foreground: Option<&str>, background: Option<&str>, size: Option<i32>, logo: Option<bool>, margin: Option<i32>) -> Result<serde_json::Value, Error<QrGetError>> {
+pub async fn qr_get(configuration: &configuration::Configuration, foreground: Option<&str>, background: Option<&str>, size: Option<i32>, logo: Option<bool>, margin: Option<i32>, track: Option<bool>, utm_medium: Option<&str>, short_link_id: Option<&str>) -> Result<serde_json::Value, Error<QrGetError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_foreground = foreground;
     let p_query_background = background;
     let p_query_size = size;
     let p_query_logo = logo;
     let p_query_margin = margin;
+    let p_query_track = track;
+    let p_query_utm_medium = utm_medium;
+    let p_query_short_link_id = short_link_id;
 
     let uri_str = format!("{}/qr", configuration.base_path);
     let mut req_builder = configuration.client.request(reqwest::Method::GET, &uri_str);
@@ -49,6 +52,15 @@ pub async fn qr_get(configuration: &configuration::Configuration, foreground: Op
     }
     if let Some(ref param_value) = p_query_margin {
         req_builder = req_builder.query(&[("margin", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_track {
+        req_builder = req_builder.query(&[("track", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_utm_medium {
+        req_builder = req_builder.query(&[("utmMedium", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_short_link_id {
+        req_builder = req_builder.query(&[("shortLinkId", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder = req_builder.header(reqwest::header::USER_AGENT, user_agent.clone());

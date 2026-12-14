@@ -13,24 +13,51 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PagesThemeRequestThemeResponsiveMobileComponentsSpacing {
-    /// Gap between blocks (px)
+    /// Gap between blocks (px, 0 to 96)
     #[serde(rename = "blockGap", skip_serializing_if = "Option::is_none")]
     pub block_gap: Option<i32>,
-    /// Section padding (px)
+    /// Section padding (px, 0 to 128)
     #[serde(rename = "sectionPadding", skip_serializing_if = "Option::is_none")]
     pub section_padding: Option<i32>,
-    /// Card padding (px)
+    /// Card padding (px, 0 to 64)
     #[serde(rename = "cardPadding", skip_serializing_if = "Option::is_none")]
     pub card_padding: Option<i32>,
-    /// Gap inside blocks (px)
+    /// Gap inside blocks (px, 0 to 48)
     #[serde(rename = "innerGap", skip_serializing_if = "Option::is_none")]
     pub inner_gap: Option<i32>,
-    /// Content max width (px)
+    /// Content max width (px, 320 to 1600)
     #[serde(rename = "maxWidth", skip_serializing_if = "Option::is_none")]
     pub max_width: Option<i32>,
     /// Default alignment
     #[serde(rename = "align", skip_serializing_if = "Option::is_none")]
     pub align: Option<Align>,
+    /// Page side padding (px, 0 to 64)
+    #[serde(rename = "pagePaddingX", skip_serializing_if = "Option::is_none")]
+    pub page_padding_x: Option<i32>,
+    /// Page top padding (px, 0 to 200)
+    #[serde(rename = "pagePaddingTop", skip_serializing_if = "Option::is_none")]
+    pub page_padding_top: Option<i32>,
+    /// Page bottom padding (px, 0 to 200)
+    #[serde(rename = "pagePaddingBottom", skip_serializing_if = "Option::is_none")]
+    pub page_padding_bottom: Option<i32>,
+    /// Short pages sit
+    #[serde(rename = "contentAlignV", skip_serializing_if = "Option::is_none")]
+    pub content_align_v: Option<ContentAlignV>,
+    /// Space above the bottom blocks (px, 0 to 160)
+    #[serde(rename = "bottomZoneGap", skip_serializing_if = "Option::is_none")]
+    pub bottom_zone_gap: Option<i32>,
+    /// Gap between the bottom blocks (px, 0 to 48)
+    #[serde(rename = "bottomZoneItemGap", skip_serializing_if = "Option::is_none")]
+    pub bottom_zone_item_gap: Option<i32>,
+    /// Corner blocks: distance from the edge (px, 0 to 48)
+    #[serde(rename = "cornerInset", skip_serializing_if = "Option::is_none")]
+    pub corner_inset: Option<i32>,
+    /// Corner blocks: gap between them (px, 0 to 24)
+    #[serde(rename = "cornerGap", skip_serializing_if = "Option::is_none")]
+    pub corner_gap: Option<i32>,
+    /// Corner blocks line up with
+    #[serde(rename = "cornerAnchor", skip_serializing_if = "Option::is_none")]
+    pub corner_anchor: Option<CornerAnchor>,
 }
 
 impl PagesThemeRequestThemeResponsiveMobileComponentsSpacing {
@@ -42,6 +69,15 @@ impl PagesThemeRequestThemeResponsiveMobileComponentsSpacing {
             inner_gap: None,
             max_width: None,
             align: None,
+            page_padding_x: None,
+            page_padding_top: None,
+            page_padding_bottom: None,
+            content_align_v: None,
+            bottom_zone_gap: None,
+            bottom_zone_item_gap: None,
+            corner_inset: None,
+            corner_gap: None,
+            corner_anchor: None,
         }
     }
 }
@@ -59,6 +95,34 @@ pub enum Align {
 impl Default for Align {
     fn default() -> Align {
         Self::Left
+    }
+}
+/// Short pages sit
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum ContentAlignV {
+    #[serde(rename = "top")]
+    Top,
+    #[serde(rename = "center")]
+    Center,
+}
+
+impl Default for ContentAlignV {
+    fn default() -> ContentAlignV {
+        Self::Top
+    }
+}
+/// Corner blocks line up with
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum CornerAnchor {
+    #[serde(rename = "viewport")]
+    Viewport,
+    #[serde(rename = "column")]
+    Column,
+}
+
+impl Default for CornerAnchor {
+    fn default() -> CornerAnchor {
+        Self::Viewport
     }
 }
 

@@ -14,36 +14,68 @@ use serde::{Deserialize, Serialize};
 /// BlocksUpdateRequestStyle : Look overrides for any block type; null clears them.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct BlocksUpdateRequestStyle {
-    #[serde(rename = "textColor", skip_serializing_if = "Option::is_none")]
-    pub text_color: Option<String>,
+    /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+    #[serde(rename = "textColor", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub text_color: Option<Option<String>>,
     /// Fills the block wrapper.
     #[serde(rename = "backgroundColor", skip_serializing_if = "Option::is_none")]
     pub background_color: Option<String>,
     /// Overrides the theme button colour inside this block.
     #[serde(rename = "buttonColor", skip_serializing_if = "Option::is_none")]
     pub button_color: Option<String>,
-    #[serde(rename = "accentColor", skip_serializing_if = "Option::is_none")]
-    pub accent_color: Option<String>,
-    #[serde(rename = "borderColor", skip_serializing_if = "Option::is_none")]
-    pub border_color: Option<String>,
-    /// Corner radius in px, for the wrapper and the buttons in it.
+    /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+    #[serde(rename = "accentColor", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub accent_color: Option<Option<String>>,
+    /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+    #[serde(rename = "borderColor", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub border_color: Option<Option<String>>,
+    /// Corner radius in px for this block: its wrapper, buttons and every surface in it (cards, tiles, chips, inputs, media). Overrides the theme corners.
     #[serde(rename = "radius", skip_serializing_if = "Option::is_none")]
     pub radius: Option<i32>,
     /// Inner padding in px.
     #[serde(rename = "padding", skip_serializing_if = "Option::is_none")]
     pub padding: Option<i32>,
+    /// Space above this block in px (-32 to 160); replaces the theme gap between blocks there. Unset = the theme gap.
+    #[serde(rename = "spaceAbove", skip_serializing_if = "Option::is_none")]
+    pub space_above: Option<i32>,
+    /// Space below this block in px (-32 to 160); replaces the theme gap between blocks there. Unset = the theme gap.
+    #[serde(rename = "spaceBelow", skip_serializing_if = "Option::is_none")]
+    pub space_below: Option<i32>,
     #[serde(rename = "fontFamily", skip_serializing_if = "Option::is_none")]
-    pub font_family: Option<FontFamily>,
+    pub font_family: Option<Box<models::BlocksCreateRequestStyleFontFamily>>,
     /// Content alignment; overrides the theme default (components.spacing.align).
     #[serde(rename = "align", skip_serializing_if = "Option::is_none")]
     pub align: Option<Align>,
+    #[serde(rename = "look", skip_serializing_if = "Option::is_none")]
+    pub look: Option<Box<models::BlocksCreateRequestStyleLook>>,
+    #[serde(rename = "mediaLoad", skip_serializing_if = "Option::is_none")]
+    pub media_load: Option<Box<models::BlocksCreateRequestStyleMediaLoad>>,
+    #[serde(rename = "surface", skip_serializing_if = "Option::is_none")]
+    pub surface: Option<Box<models::BlocksUpdateRequestStyleSurface>>,
     #[serde(rename = "animation", skip_serializing_if = "Option::is_none")]
     pub animation: Option<Animation>,
+    #[serde(rename = "animationOptions", skip_serializing_if = "Option::is_none")]
+    pub animation_options: Option<Box<models::BlocksCreateRequestStyleAnimationOptions>>,
+    /// How this block enters with the page's reveal on scroll (theme motion.reveal); none opts it out. Absent = the page's style.
+    #[serde(rename = "reveal", skip_serializing_if = "Option::is_none")]
+    pub reveal: Option<Reveal>,
+    /// Items of this block (cards, stats, images…) enter one after another, this many ms apart (0 to 400), when the block appears. Off for reduced motion. Absent/0 = together.
+    #[serde(rename = "itemStagger", skip_serializing_if = "Option::is_none")]
+    pub item_stagger: Option<i32>,
+    #[serde(rename = "effects", skip_serializing_if = "Option::is_none")]
+    pub effects: Option<Box<models::BlocksCreateRequestStyleEffects>>,
+    /// Effects on one item only (the Nth link, card, image…): [{ item: 2, effects: [{ kind: \"glow\" }] }]. Wins over the item effects above.
+    #[serde(rename = "itemEffects", skip_serializing_if = "Option::is_none")]
+    pub item_effects: Option<Vec<models::BlocksCreateRequestStyleItemEffectsInner>>,
     /// Show the block only on this device (CSS, breakpoint 768px). Absent = both.
     #[serde(rename = "device", skip_serializing_if = "Option::is_none")]
     pub device: Option<Device>,
     #[serde(rename = "responsive", skip_serializing_if = "Option::is_none")]
     pub responsive: Option<Box<models::BlocksCreateRequestStyleResponsive>>,
+    #[serde(rename = "responsiveStyle", skip_serializing_if = "Option::is_none")]
+    pub responsive_style: Option<Box<models::BlocksCreateRequestStyleResponsiveStyle>>,
+    #[serde(rename = "order", skip_serializing_if = "Option::is_none")]
+    pub order: Option<Box<models::BlocksCreateRequestStyleOrder>>,
 }
 
 impl BlocksUpdateRequestStyle {
@@ -57,182 +89,24 @@ impl BlocksUpdateRequestStyle {
             border_color: None,
             radius: None,
             padding: None,
+            space_above: None,
+            space_below: None,
             font_family: None,
             align: None,
+            look: None,
+            media_load: None,
+            surface: None,
             animation: None,
+            animation_options: None,
+            reveal: None,
+            item_stagger: None,
+            effects: None,
+            item_effects: None,
             device: None,
             responsive: None,
+            responsive_style: None,
+            order: None,
         }
-    }
-}
-/// 
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
-pub enum FontFamily {
-    #[serde(rename = "System")]
-    System,
-    #[serde(rename = "Georgia")]
-    Georgia,
-    #[serde(rename = "Times New Roman")]
-    TimesNewRoman,
-    #[serde(rename = "Courier New")]
-    CourierNew,
-    #[serde(rename = "Inter")]
-    Inter,
-    #[serde(rename = "Roboto")]
-    Roboto,
-    #[serde(rename = "Open Sans")]
-    OpenSans,
-    #[serde(rename = "Lato")]
-    Lato,
-    #[serde(rename = "Montserrat")]
-    Montserrat,
-    #[serde(rename = "Poppins")]
-    Poppins,
-    #[serde(rename = "Raleway")]
-    Raleway,
-    #[serde(rename = "Nunito")]
-    Nunito,
-    #[serde(rename = "Space Grotesk")]
-    SpaceGrotesk,
-    #[serde(rename = "DM Sans")]
-    DmSans,
-    #[serde(rename = "Work Sans")]
-    WorkSans,
-    #[serde(rename = "Outfit")]
-    Outfit,
-    #[serde(rename = "Manrope")]
-    Manrope,
-    #[serde(rename = "Plus Jakarta Sans")]
-    PlusJakartaSans,
-    #[serde(rename = "Sora")]
-    Sora,
-    #[serde(rename = "Figtree")]
-    Figtree,
-    #[serde(rename = "Rubik")]
-    Rubik,
-    #[serde(rename = "Karla")]
-    Karla,
-    #[serde(rename = "Mulish")]
-    Mulish,
-    #[serde(rename = "Urbanist")]
-    Urbanist,
-    #[serde(rename = "Lexend")]
-    Lexend,
-    #[serde(rename = "Barlow")]
-    Barlow,
-    #[serde(rename = "IBM Plex Sans")]
-    IbmPlexSans,
-    #[serde(rename = "Source Sans 3")]
-    SourceSans3,
-    #[serde(rename = "Noto Sans")]
-    NotoSans,
-    #[serde(rename = "Quicksand")]
-    Quicksand,
-    #[serde(rename = "Josefin Sans")]
-    JosefinSans,
-    #[serde(rename = "Archivo")]
-    Archivo,
-    #[serde(rename = "Red Hat Display")]
-    RedHatDisplay,
-    #[serde(rename = "Epilogue")]
-    Epilogue,
-    #[serde(rename = "Albert Sans")]
-    AlbertSans,
-    #[serde(rename = "Onest")]
-    Onest,
-    #[serde(rename = "Instrument Sans")]
-    InstrumentSans,
-    #[serde(rename = "Bricolage Grotesque")]
-    BricolageGrotesque,
-    #[serde(rename = "Schibsted Grotesk")]
-    SchibstedGrotesk,
-    #[serde(rename = "Playfair Display")]
-    PlayfairDisplay,
-    #[serde(rename = "Merriweather")]
-    Merriweather,
-    #[serde(rename = "Lora")]
-    Lora,
-    #[serde(rename = "Libre Baskerville")]
-    LibreBaskerville,
-    #[serde(rename = "Cormorant Garamond")]
-    CormorantGaramond,
-    #[serde(rename = "EB Garamond")]
-    EbGaramond,
-    #[serde(rename = "Crimson Pro")]
-    CrimsonPro,
-    #[serde(rename = "DM Serif Display")]
-    DmSerifDisplay,
-    #[serde(rename = "Fraunces")]
-    Fraunces,
-    #[serde(rename = "Instrument Serif")]
-    InstrumentSerif,
-    #[serde(rename = "Source Serif 4")]
-    SourceSerif4,
-    #[serde(rename = "Noto Serif")]
-    NotoSerif,
-    #[serde(rename = "Bodoni Moda")]
-    BodoniModa,
-    #[serde(rename = "Young Serif")]
-    YoungSerif,
-    #[serde(rename = "Bebas Neue")]
-    BebasNeue,
-    #[serde(rename = "Oswald")]
-    Oswald,
-    #[serde(rename = "Anton")]
-    Anton,
-    #[serde(rename = "Archivo Black")]
-    ArchivoBlack,
-    #[serde(rename = "Abril Fatface")]
-    AbrilFatface,
-    #[serde(rename = "Righteous")]
-    Righteous,
-    #[serde(rename = "Unbounded")]
-    Unbounded,
-    #[serde(rename = "Syne")]
-    Syne,
-    #[serde(rename = "Lobster")]
-    Lobster,
-    #[serde(rename = "Bungee")]
-    Bungee,
-    #[serde(rename = "Monoton")]
-    Monoton,
-    #[serde(rename = "Rubik Mono One")]
-    RubikMonoOne,
-    #[serde(rename = "Dela Gothic One")]
-    DelaGothicOne,
-    #[serde(rename = "Pacifico")]
-    Pacifico,
-    #[serde(rename = "Caveat")]
-    Caveat,
-    #[serde(rename = "Dancing Script")]
-    DancingScript,
-    #[serde(rename = "Satisfy")]
-    Satisfy,
-    #[serde(rename = "Great Vibes")]
-    GreatVibes,
-    #[serde(rename = "Permanent Marker")]
-    PermanentMarker,
-    #[serde(rename = "Shadows Into Light")]
-    ShadowsIntoLight,
-    #[serde(rename = "Kalam")]
-    Kalam,
-    #[serde(rename = "JetBrains Mono")]
-    JetBrainsMono,
-    #[serde(rename = "Space Mono")]
-    SpaceMono,
-    #[serde(rename = "IBM Plex Mono")]
-    IbmPlexMono,
-    #[serde(rename = "Fira Code")]
-    FiraCode,
-    #[serde(rename = "DM Mono")]
-    DmMono,
-    #[serde(rename = "Roboto Mono")]
-    RobotoMono,
-}
-
-impl Default for FontFamily {
-    fn default() -> FontFamily {
-        Self::System
     }
 }
 /// Content alignment; overrides the theme default (components.spacing.align).
@@ -275,6 +149,32 @@ pub enum Animation {
 impl Default for Animation {
     fn default() -> Animation {
         Self::None
+    }
+}
+/// How this block enters with the page's reveal on scroll (theme motion.reveal); none opts it out. Absent = the page's style.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
+pub enum Reveal {
+    #[serde(rename = "fade")]
+    Fade,
+    #[serde(rename = "up")]
+    Up,
+    #[serde(rename = "down")]
+    Down,
+    #[serde(rename = "left")]
+    Left,
+    #[serde(rename = "right")]
+    Right,
+    #[serde(rename = "zoom")]
+    Zoom,
+    #[serde(rename = "blur")]
+    Blur,
+    #[serde(rename = "none")]
+    None,
+}
+
+impl Default for Reveal {
+    fn default() -> Reveal {
+        Self::Fade
     }
 }
 /// Show the block only on this device (CSS, breakpoint 768px). Absent = both.

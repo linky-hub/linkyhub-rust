@@ -10,7 +10,7 @@ Method | HTTP request | Description
 
 ## qr_get
 
-> serde_json::Value qr_get(foreground, background, size, logo, margin)
+> serde_json::Value qr_get(foreground, background, size, logo, margin, track, utm_medium, short_link_id)
 An SVG QR code pointing at the creator’s page, in their colours and optionally with their avatar.
 
 ### Parameters
@@ -23,6 +23,9 @@ Name | Type | Description  | Required | Notes
 **size** | Option<**i32**> |  |  |
 **logo** | Option<**bool**> |  |  |
 **margin** | Option<**i32**> |  |  |
+**track** | Option<**bool**> |  |  |
+**utm_medium** | Option<**String**> |  |  |
+**short_link_id** | Option<**String**> |  |  |
 
 ### Return type
 

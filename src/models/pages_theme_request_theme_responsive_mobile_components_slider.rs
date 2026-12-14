@@ -22,13 +22,13 @@ pub struct PagesThemeRequestThemeResponsiveMobileComponentsSlider {
     /// Thumb
     #[serde(rename = "thumb", skip_serializing_if = "Option::is_none")]
     pub thumb: Option<String>,
-    /// Track height (px)
+    /// Track height (px, 2 to 16)
     #[serde(rename = "trackHeight", skip_serializing_if = "Option::is_none")]
     pub track_height: Option<i32>,
-    /// Thumb size (px)
+    /// Thumb size (px, 8 to 32)
     #[serde(rename = "thumbSize", skip_serializing_if = "Option::is_none")]
     pub thumb_size: Option<i32>,
-    /// Thumb radius (px)
+    /// Thumb radius (px, 0 to 16)
     #[serde(rename = "thumbRadius", skip_serializing_if = "Option::is_none")]
     pub thumb_radius: Option<i32>,
 }

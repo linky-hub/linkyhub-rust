@@ -5,7 +5,7 @@ All URIs are relative to *https://linkyhub.net/api/v3*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**profile_avatar_delete**](ProfileApi.md#profile_avatar_delete) | **DELETE** /me/avatar | Remove the avatar.
-[**profile_avatar_upload**](ProfileApi.md#profile_avatar_upload) | **POST** /me/avatar | Replace the avatar (multipart, part \"file\").
+[**profile_avatar_upload**](ProfileApi.md#profile_avatar_upload) | **POST** /me/avatar | Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
 [**profile_get**](ProfileApi.md#profile_get) | **GET** /me | The creator this token acts for: id, username, display name, avatar and public URL. Never their email.
 [**profile_settings_get**](ProfileApi.md#profile_settings_get) | **GET** /me/settings | Everything on the settings screen except sign-in: profile, social links, timezone, language and plan.
 [**profile_settings_update**](ProfileApi.md#profile_settings_update) | **PATCH** /me/settings | Change the timezone or language. Name, bio and social links are PATCH /me.
@@ -46,7 +46,7 @@ Name | Type | Description  | Required | Notes
 ## profile_avatar_upload
 
 > serde_json::Value profile_avatar_upload(file, idempotency_key)
-Replace the avatar (multipart, part \"file\").
+Replace the avatar (multipart, part \"file\"; ≤8 MB; 10 avatar uploads an hour).
 
 ### Parameters
 

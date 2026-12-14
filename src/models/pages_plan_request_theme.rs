@@ -14,16 +14,21 @@ use serde::{Deserialize, Serialize};
 /// PagesPlanRequestTheme : The whole theme, as GET /theme-schema describes it. Omitted leaves the theme alone; null on a field resets it to the default.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct PagesPlanRequestTheme {
-    #[serde(rename = "backgroundColor")]
-    pub background_color: String,
-    #[serde(rename = "textColor")]
-    pub text_color: String,
-    #[serde(rename = "buttonColor")]
-    pub button_color: String,
-    #[serde(rename = "accentColor")]
-    pub accent_color: String,
-    #[serde(rename = "secondaryColor")]
-    pub secondary_color: String,
+    /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+    #[serde(rename = "backgroundColor", deserialize_with = "Option::deserialize")]
+    pub background_color: Option<String>,
+    /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+    #[serde(rename = "textColor", deserialize_with = "Option::deserialize")]
+    pub text_color: Option<String>,
+    /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+    #[serde(rename = "buttonColor", deserialize_with = "Option::deserialize")]
+    pub button_color: Option<String>,
+    /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+    #[serde(rename = "accentColor", deserialize_with = "Option::deserialize")]
+    pub accent_color: Option<String>,
+    /// Use a colour like #4f46e5, #4f46e580 (with transparency), rgb(79 70 229 / 50%), hsl(243 75% 59%), oklch(0.51 0.23 277) or a name like white.
+    #[serde(rename = "secondaryColor", deserialize_with = "Option::deserialize")]
+    pub secondary_color: Option<String>,
     #[serde(rename = "fontFamily")]
     pub font_family: String,
     #[serde(rename = "fontSource")]
@@ -54,7 +59,7 @@ pub struct PagesPlanRequestTheme {
 
 impl PagesPlanRequestTheme {
     /// The whole theme, as GET /theme-schema describes it. Omitted leaves the theme alone; null on a field resets it to the default.
-    pub fn new(background_color: String, text_color: String, button_color: String, accent_color: String, secondary_color: String, font_family: String, font_source: FontSource, layout: Layout, button_style: ButtonStyle, button_radius: i32, background_type: BackgroundType) -> PagesPlanRequestTheme {
+    pub fn new(background_color: Option<String>, text_color: Option<String>, button_color: Option<String>, accent_color: Option<String>, secondary_color: Option<String>, font_family: String, font_source: FontSource, layout: Layout, button_style: ButtonStyle, button_radius: i32, background_type: BackgroundType) -> PagesPlanRequestTheme {
         PagesPlanRequestTheme {
             background_color,
             text_color,

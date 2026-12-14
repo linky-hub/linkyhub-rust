@@ -25,16 +25,16 @@ pub struct PagesThemeRequestThemeResponsiveMobileComponentsControls {
     /// Unchecked fill
     #[serde(rename = "bg", skip_serializing_if = "Option::is_none")]
     pub bg: Option<String>,
-    /// Size (px)
+    /// Size (px, 12 to 32)
     #[serde(rename = "size", skip_serializing_if = "Option::is_none")]
     pub size: Option<i32>,
-    /// Checkbox radius (px)
+    /// Checkbox radius (px, 0 to 16)
     #[serde(rename = "checkboxRadius", skip_serializing_if = "Option::is_none")]
     pub checkbox_radius: Option<i32>,
     /// Check style
     #[serde(rename = "checkStyle", skip_serializing_if = "Option::is_none")]
     pub check_style: Option<CheckStyle>,
-    /// Switch radius (px)
+    /// Switch radius (px, 0 to 16)
     #[serde(rename = "switchRadius", skip_serializing_if = "Option::is_none")]
     pub switch_radius: Option<i32>,
 }

@@ -17,6 +17,14 @@ pub struct TranslationsSaveRequestProfileOverrides {
     pub display_name: Option<String>,
     #[serde(rename = "bio", skip_serializing_if = "Option::is_none")]
     pub bio: Option<String>,
+    #[serde(rename = "labels", skip_serializing_if = "Option::is_none")]
+    pub labels: Option<Box<models::TranslationsSaveRequestProfileOverridesLabels>>,
+    /// This language’s own share image (http(s)). Unset = the page’s.
+    #[serde(rename = "ogImageUrl", skip_serializing_if = "Option::is_none")]
+    pub og_image_url: Option<String>,
+    /// This language’s share image alt text.
+    #[serde(rename = "ogImageAlt", skip_serializing_if = "Option::is_none")]
+    pub og_image_alt: Option<String>,
 }
 
 impl TranslationsSaveRequestProfileOverrides {
@@ -24,6 +32,9 @@ impl TranslationsSaveRequestProfileOverrides {
         TranslationsSaveRequestProfileOverrides {
             display_name: None,
             bio: None,
+            labels: None,
+            og_image_url: None,
+            og_image_alt: None,
         }
     }
 }
